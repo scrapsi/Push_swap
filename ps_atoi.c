@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 14:23:37 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/07 15:42:17 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/07 15:52:33 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ int	ps_atoi(const char *nptr)
 	i = 0;
 	sign = 1;
 	result = 0;
-	while (ft_isspace3(nptr[i]))
+	while (ps_isspace3(nptr[i]))
 		i++;
 	if (nptr[i] == '-')
 		sign = -1;
@@ -48,7 +48,7 @@ int	ps_atoi(const char *nptr)
 		i++;
 	while (nptr[i] >= '0' && nptr[i] <= '9')
 	{
-		if (ft_check_ull(result, nptr[i] - '0', sign) == -1)
+		if (ps_check_ull(result, nptr[i] - '0', sign) == -1)
 		{
 			if (sign == 1)
 				return (-1);
