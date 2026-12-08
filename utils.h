@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:14:09 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/07 15:37:02 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/08 08:38:46 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int		ps_strcmp(const char *s1, const char *s2);
 size_t	ps_strlen(const char *str);
 int		ps_error(void);
 int		ps_is_selector(char *argument);
-int		ps_check_stack_values(int ac, int pos, char **arguments);
+int	ps_check_stack_values(int pos, char **arguments);
 int		ps_atoi(const char *nptr);
 int		ps_check_valid_arguments(int ac, char **argument);
 
