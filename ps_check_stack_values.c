@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:07:28 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/08 08:59:32 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/08 09:28:32 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@ static int	ps_bad_value(char *s)
 
 int	ps_check_stack_values(int pos, char **av)
 {
-	int i;
-	int j;
+	int	i;
+	int	j;
 
 	i = pos;
 	while (av[i])

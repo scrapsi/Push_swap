@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 08:29:58 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/08 08:58:41 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/08 09:29:20 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 long	ps_atoi(const char *s)
 {
-	long n;
-	int sign;
-	int i;
+	long	n;
+	int		sign;
+	int		i;
 
 	i = 0;
 	n = 0;
