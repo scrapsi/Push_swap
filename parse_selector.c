@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ps_check_selector.c                                :+:      :+:    :+:   */
+/*   parse_selector.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 12:58:52 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/08 09:29:46 by baantoin         ###   ########.fr       */
+/*   Created: 2026/12/08 09:51:18 by baantoin          #+#    #+#             */
+/*   Updated: 2026/12/08 09:51:24 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,16 +32,7 @@ int	ps_check_selector(char *argument)
 	while (i < 4)
 	{
 		if (ps_strcmp(selection[i], argument) == 0)
-		{
-			if (i == 0)
-				return (2);
-			if (i == 1)
-				return (3);
-			if (i == 2)
-				return (4);
-			if (i == 3)
-				return (5);
-		}
+			return (i + 2);
 		i++;
 	}
 	return (1);
