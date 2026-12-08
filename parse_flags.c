@@ -6,20 +6,20 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 09:17:55 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/08 16:01:05 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/08 18:31:49 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	ps_is_flag(char *argument)
+static int	ps_is_flag(char *arg)
 {
-	if (argument[0] == '-' && argument[1] == '-')
+	if (arg[0] == '-' && arg[1] == '-')
 		return (1);
 	return (0);
 }
 
-static int	ps_strategy_id(char *argument)
+static int	ps_strategy_id(char *arg)
 {
 	char	*strategies[4];
 	int		i;
@@ -31,7 +31,7 @@ static int	ps_strategy_id(char *argument)
 	i = 0;
 	while (i < 4)
 	{
-		if (ps_strcmp(strategies[i], argument) == 0)
+		if (ps_strcmp(strategies[i], arg) == 0)
 			return (i + 2);
 		i++;
 	}
@@ -41,25 +41,25 @@ static int	ps_strategy_id(char *argument)
 int	ps_parse_flags(char **av)
 {
 	int	pos;
-	int	bench;
-	int	strat;
+	int	bench_seen;
+	int	strategy_seen;
 
 	pos = 1;
-	bench = 0;
-	strat = 0;
+	bench_seen = 0;
+	strategy_seen = 0;
 	while (av[pos] && ps_is_flag(av[pos]))
 	{
 		if (ps_strcmp(av[pos], "--bench") == 0)
 		{
-			if (bench)
+			if (bench_seen)
 				return (-1);
-			bench = 1;
+			bench_seen = 1;
 		}
 		else
 		{
-			if (ps_strategy_id(av[pos]) == 1 || strat)
+			if (ps_strategy_id(av[pos]) == 1 || strategy_seen)
 				return (-1);
-			strat = 1;
+			strategy_seen = 1;
 		}
 		pos++;
 	}

@@ -6,23 +6,31 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:14:09 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/08 15:54:57 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/08 18:31:58 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include <stddef.h>
+# include <stdlib.h>
 
-int		ps_validate_input(int ac, char **av);
 int		ps_parse_flags(char **av);
 int		ps_has_bench(char **av);
 int		ps_get_strategy(char **av);
-int		ps_is_number(char *str);
+char	**ps_get_numbers(int pos, char **av);
 int		ps_check_numbers(char **nums);
+long	ps_disorder(int *values, int size);
 int		ps_error(void);
-long	ps_atoi(const char *s);
+void	ps_free_tab(char **tab);
+char	**ps_split(char const *str, char c);
+int		ps_count_words(const char *str, char c);
+long	ps_atoi(const char *str);
 int		ps_strcmp(const char *s1, const char *s2);
+size_t	ps_strlen(const char *str);
+int		ps_isdigit(int c);
+void	ps_putchar_fd(char c, int fd);
+void	ps_putstr_fd(char *str, int fd);
+void	ps_putnbr_fd(long n, int fd);
 
 #endif

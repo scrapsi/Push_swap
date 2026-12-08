@@ -17,9 +17,13 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
 SRC = push_swap.c \
+	disorder.c \
 	parse_flags.c \
+	parse_numbers.c \
 	parse_validate.c \
-	utils.c \
+	utils_print.c \
+	utils_program.c \
+	utils_split.c \
 	utils_str.c
 
 OBJS = $(SRC:.c=.o)

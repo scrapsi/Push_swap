@@ -1,0 +1,40 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   disorder.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/08 16:05:35 by baantoin          #+#    #+#             */
+/*   Updated: 2026/12/08 17:11:24 by baantoin         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+long	ps_disorder(int *values, int size)
+{
+	long	mistakes;
+	long	total_pairs;
+	int		i;
+	int		j;
+
+	if (size < 2)
+		return (0);
+	mistakes = 0;
+	total_pairs = 0;
+	i = 0;
+	while (i < size)
+	{
+		j = i + 1;
+		while (j < size)
+		{
+			if (values[i] > values[j])
+				mistakes++;
+			total_pairs++;
+			j++;
+		}
+		i++;
+	}
+	return (mistakes * 10000 / total_pairs);
+}

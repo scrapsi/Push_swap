@@ -6,13 +6,13 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:07:28 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/08 16:01:34 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/08 18:31:56 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ps_is_number(char *str)
+static int	ps_is_number(char *str)
 {
 	int	i;
 
@@ -23,7 +23,7 @@ int	ps_is_number(char *str)
 		return (0);
 	while (str[i])
 	{
-		if (str[i] < '0' || str[i] > '9')
+		if (!ps_isdigit(str[i]))
 			return (0);
 		i++;
 	}

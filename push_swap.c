@@ -6,15 +6,17 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:17:53 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/08 16:01:41 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/08 18:31:57 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ps_validate_input(int ac, char **av)
+static int	ps_validate_input(int ac, char **av)
 {
-	int	pos;
+	int		pos;
+	int		status;
+	char	**nums;
 
 	if (ac == 1)
 		return (0);
@@ -23,7 +25,12 @@ int	ps_validate_input(int ac, char **av)
 		return (1);
 	if (!av[pos])
 		return (0);
-	return (ps_check_numbers(av + pos));
+	nums = ps_get_numbers(pos, av);
+	if (!nums)
+		return (1);
+	status = ps_check_numbers(nums);
+	ps_free_tab(nums);
+	return (status);
 }
 
 int	main(int ac, char **av)
