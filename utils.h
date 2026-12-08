@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:14:09 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/08 09:00:01 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/08 09:09:39 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 # define UTILS_H
 
 # include <stddef.h>
-# include <stdio.h> //remove
 
 int		ps_check_selector(char *argument);
 int		ps_strcmp(const char *s1, const char *s2);
