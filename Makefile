@@ -18,10 +18,9 @@ CFLAGS = -Wall -Wextra -Werror
 
 SRC = push_swap.c \
 	parse_flags.c \
-	parse_selector.c \
-	parse_values.c \
-	utils_str.c \
-	utils_error.c
+	parse_validate.c \
+	utils.c \
+	utils_str.c
 
 OBJS = $(SRC:.c=.o)
 
@@ -30,7 +29,7 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
-%.o: %.c utils.h
+%.o: %.c push_swap.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
