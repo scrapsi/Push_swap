@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:23:54 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/07 14:36:26 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/08 08:55:16 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 int	ps_error(void)
 {
-	if (write(1, "Error\n", 6) != 1)
-		return (-1);
+	(write(2, "Error\n", 6));
 	return (1);
 }

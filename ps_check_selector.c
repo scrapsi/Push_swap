@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 12:58:52 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/07 15:32:29 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/08 08:52:00 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 int	ps_is_selector(char *argument)
 {
-	if (argument[0] == '-')
-		return (0);
-	return (1);
+	if (argument[0] == '-' && argument[1] == '-')
+		return (1);
+	return (0);
 }
 
 int	ps_check_selector(char *argument)
