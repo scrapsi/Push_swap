@@ -6,56 +6,31 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 08:29:58 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/08 08:34:11 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/08 08:58:41 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "utils.h"
 
-static int	ps_isspace3(char c)
+long	ps_atoi(const char *s)
 {
-	if ((c >= 9 && c <= 13) || (c == ' '))
-		return (1);
-	return (0);
-}
-
-static int	ps_check_ull(unsigned long long nb, int digit, int sign)
-{
-	unsigned long long	limit;
-
-	limit = 9223372036854775807ULL;
-	if (sign == -1)
-		limit = 9223372036854775808ULL;
-	if (nb > (limit - digit) / 10)
-		return (-1);
-	return (0);
-}
-
-int	ps_atoi(const char *nptr)
-{
-	int					i;
-	int					sign;
-	unsigned long long	result;
+	long n;
+	int sign;
+	int i;
 
 	i = 0;
+	n = 0;
 	sign = 1;
-	result = 0;
-	while (ps_isspace3(nptr[i]))
-		i++;
-	if (nptr[i] == '-')
+	if (s[i] == '-')
 		sign = -1;
-	if (nptr[i] == '-' || nptr[i] == '+')
+	if (s[i] == '-' || s[i] == '+')
 		i++;
-	while (nptr[i] >= '0' && nptr[i] <= '9')
+	while (s[i] >= '0' && s[i] <= '9')
 	{
-		if (ps_check_ull(result, nptr[i] - '0', sign) == -1)
-		{
-			if (sign == 1)
-				return (-1);
-			return (0);
-		}
-		result = result * 10 + (nptr[i] - '0');
+		n = n * 10 + (s[i] - '0');
+		if (n * sign > 2147483647 || n * sign < -2147483648)
+			return (2147483648);
 		i++;
 	}
-	return ((int)(result * sign));
+	return (n * sign);
 }
