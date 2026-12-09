@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-static int	ps_count_numbers(int pos, char **av)
+int	ps_count_numbers(int pos, char **av)
 {
 	int	total;
 	int	words;

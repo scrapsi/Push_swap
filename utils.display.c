@@ -26,7 +26,7 @@ int	ps_display_disorder(long disorder)
 	return (0);
 }
 
-static char	*ps_strategy_name(int strategy, long disorder)
+static char	*ps_strategy_name(int strategy)
 {
 	if (strategy == 3)
 		return ("Simple / O(n²)\n");
@@ -34,17 +34,13 @@ static char	*ps_strategy_name(int strategy, long disorder)
 		return ("Medium / O(n√n)\n");
 	if (strategy == 5)
 		return ("Complex / O(n log n)\n");
-	if (disorder < 2000)
-		return ("Adaptive / O(n²)\n");
-	if (disorder < 5000)
-		return ("Adaptive / O(n√n)\n");
-	return ("Adaptive / O(n log n)\n");
+	return ("Adaptive\n");
 }
 
-int	ps_display_strategy(int strategy, long disorder)
+int	ps_display_strategy(int strategy)
 {
 	if (ps_putstr_fd("[bench] strategy:  ", 2) == -1
-		|| ps_putstr_fd(ps_strategy_name(strategy, disorder), 2) == -1)
+		|| ps_putstr_fd(ps_strategy_name(strategy), 2) == -1)
 		return (-1);
 	return (0);
 }

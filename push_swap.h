@@ -14,6 +14,7 @@
 # define PUSH_SWAP_H
 
 # include "ps_printf.h"
+# include <stdio.h> // remove
 # include <stdlib.h>
 
 typedef struct s_stack
@@ -28,6 +29,8 @@ int		ps_get_strategy(char **av);
 char	**ps_get_numbers(int pos, char **av);
 int		ps_check_numbers(char **nums);
 long	ps_disorder(int *values, int size);
+long	ps_get_disorder(char **av);
+int		ps_count_numbers(int pos, char **av);
 int		ps_error(void);
 void	ps_free_tab(char **tab);
 char	**ps_split(char const *str, char c);
@@ -40,7 +43,7 @@ int		ps_putchar_fd(char c, int fd);
 int		ps_putstr_fd(char *str, int fd);
 int		ps_putnbr_fd(long n, int fd);
 int		ps_display_disorder(long disorder);
-int		ps_display_strategy(int strategy, long disorder);
+int		ps_display_strategy(int strategy);
 
 t_stack	*init_stack_a(int size, char **nums);
 t_stack	*init_stack_b(int size);
