@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   stack_push.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abeaudoi <abeaudoi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:07:05 by abeaudoi          #+#    #+#             */
 /*   Updated: 2026/12/09 19:29:36 by baantoin         ###   ########.fr       */
@@ -34,18 +34,22 @@ static void	ps_push(t_stack *dst, t_stack *src)
 	src->size--;
 }
 
-void	pa(t_stack *stack_a, t_stack *stack_b)
+int	pa(t_stack *stack_a, t_stack *stack_b)
 {
 	if (!stack_a || !stack_b || stack_b->size == 0)
-		return ;
+		return (0);
 	ps_push(stack_a, stack_b);
-	ps_printf("pa\n");
+	if (ps_printf("pa\n") == -1)
+		return (-1);
+	return (0);
 }
 
-void	pb(t_stack *stack_a, t_stack *stack_b)
+int	pb(t_stack *stack_a, t_stack *stack_b)
 {
 	if (!stack_a || !stack_b || stack_a->size == 0)
-		return ;
+		return (0);
 	ps_push(stack_b, stack_a);
-	ps_printf("pb\n");
+	if (ps_printf("pb\n") == -1)
+		return (-1);
+	return (0);
 }

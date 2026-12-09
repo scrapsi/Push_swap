@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:14:02 by abeaudoi          #+#    #+#             */
-/*   Updated: 2026/12/09 19:28:38 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/09 19:50:10 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,25 +31,34 @@ static int	ps_rotate(t_stack *stack)
 	return (1);
 }
 
-void	ra(t_stack *stack_a)
+int	ra(t_stack *stack_a)
 {
-	if (ps_rotate(stack_a))
-		ps_printf("ra\n");
+	if (!ps_rotate(stack_a))
+		return (0);
+	if (ps_printf("ra\n") == -1)
+		return (-1);
+	return (0);
 }
 
-void	rb(t_stack *stack_b)
+int	rb(t_stack *stack_b)
 {
-	if (ps_rotate(stack_b))
-		ps_printf("rb\n");
+	if (!ps_rotate(stack_b))
+		return (0);
+	if (ps_printf("rb\n") == -1)
+		return (-1);
+	return (0);
 }
 
-void	rr(t_stack *stack_a, t_stack *stack_b)
+int	rr(t_stack *stack_a, t_stack *stack_b)
 {
 	int	temp_a;
 	int	temp_b;
 
 	temp_a = ps_rotate(stack_a);
 	temp_b = ps_rotate(stack_b);
-	if (temp_a || temp_b)
-		ps_printf("rr\n");
+	if (!temp_a && !temp_b)
+		return (0);
+	if (ps_printf("rr\n") == -1)
+		return (-1);
+	return (0);
 }

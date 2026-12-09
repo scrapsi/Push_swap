@@ -6,21 +6,20 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:14:09 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/09 17:05:10 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/09 19:36:54 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include <stdio.h> // remove
+# include "ps_printf.h"
 # include <stdlib.h>
 
-typedef struct t_stack
+typedef struct s_stack
 {
 	int	*data;
 	int	size;
-
 }		t_stack;
 
 int		ps_parse_flags(char **av);
@@ -28,7 +27,7 @@ int		ps_has_bench(char **av);
 int		ps_get_strategy(char **av);
 char	**ps_get_numbers(int pos, char **av);
 int		ps_check_numbers(char **nums);
-float	ps_disorder(char **nums, int size);
+long	ps_disorder(int *values, int size);
 int		ps_error(void);
 void	ps_free_tab(char **tab);
 char	**ps_split(char const *str, char c);
@@ -37,28 +36,27 @@ long	ps_atoi(const char *str);
 int		ps_strcmp(const char *s1, const char *s2);
 size_t	ps_strlen(const char *str);
 int		ps_isdigit(int c);
-void	ps_putchar_fd(char c, int fd);
-void	ps_putstr_fd(char *str, int fd);
-void	ps_putnbr_fd(long n, int fd);
-float	ps_get_disorder(char **av);
-void	ps_display_disorder(float disorder);
-void	ps_display_strategy(int strategy);
-int		ps_count_numbers(int pos, char **av);
+int		ps_putchar_fd(char c, int fd);
+int		ps_putstr_fd(char *str, int fd);
+int		ps_putnbr_fd(long n, int fd);
+int		ps_display_disorder(long disorder);
+int		ps_display_strategy(int strategy, long disorder);
 
 t_stack	*init_stack_a(int size, char **nums);
 t_stack	*init_stack_b(int size);
-void	pa(t_stack *stack_a, t_stack *stack_b);
-void	pb(t_stack *stack_a, t_stack *stack_b);
-void	rra(t_stack *stack_a);
-void	rrb(t_stack *stack_b);
-void	rrr(t_stack *stack_a, t_stack *stack_b);
-void	ra(t_stack *stack_a);
-void	rb(t_stack *stack_b);
-void	rr(t_stack *stack_a, t_stack *stack_b);
-void	sa(t_stack *stack_a);
-void	sb(t_stack *stack_b);
-void	ss(t_stack *stack_a, t_stack *stack_b);
+void	ps_free_stack(t_stack *stack);
+int		pa(t_stack *stack_a, t_stack *stack_b);
+int		pb(t_stack *stack_a, t_stack *stack_b);
+int		rra(t_stack *stack_a);
+int		rrb(t_stack *stack_b);
+int		rrr(t_stack *stack_a, t_stack *stack_b);
+int		ra(t_stack *stack_a);
+int		rb(t_stack *stack_b);
+int		rr(t_stack *stack_a, t_stack *stack_b);
+int		sa(t_stack *stack_a);
+int		sb(t_stack *stack_b);
+int		ss(t_stack *stack_a, t_stack *stack_b);
 
-void	bubble_sort(t_stack *stack_a, t_stack *stack_b, int size);
+int		bubble_sort(t_stack *stack_a, t_stack *stack_b, int size);
 
 #endif

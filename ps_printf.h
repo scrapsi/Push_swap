@@ -20,7 +20,6 @@ int	ps_printf(const char *str, ...);
 int	ft_parse(va_list args, const char *str);
 int	ft_conversion(va_list args, char format);
 int	ft_valid_conversion(char format);
-int	ft_has_percent(const char *str);
 int	ft_putchar(char c);
 int	ft_putstr(const char *str);
 int	ft_putnbr_base_signed(long int n, const char *base);

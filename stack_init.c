@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   stack_init.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abeaudoi <abeaudoi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:03:43 by abeaudoi          #+#    #+#             */
 /*   Updated: 2026/12/09 17:39:47 by baantoin         ###   ########.fr       */
@@ -17,13 +17,11 @@ t_stack	*init_stack_a(int size, char **nums)
 	t_stack	*stack_a;
 	int		i;
 
-	if (size < 2)
-		return (NULL);
 	stack_a = malloc(sizeof(t_stack));
 	if (!stack_a)
 		return (NULL);
 	stack_a->size = size;
-	stack_a->data = malloc(sizeof(int) * stack_a->size);
+	stack_a->data = malloc(sizeof(int) * size);
 	if (!stack_a->data)
 	{
 		free(stack_a);
@@ -53,4 +51,12 @@ t_stack	*init_stack_b(int size)
 		return (NULL);
 	}
 	return (stack_b);
+}
+
+void	ps_free_stack(t_stack *stack)
+{
+	if (!stack)
+		return ;
+	free(stack->data);
+	free(stack);
 }

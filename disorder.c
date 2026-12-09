@@ -6,16 +6,16 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 16:05:35 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/09 16:57:20 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/09 19:36:54 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-float	ps_disorder(char **nums, int size)
+long	ps_disorder(int *values, int size)
 {
-	float	mistakes;
-	float	total_pairs;
+	long	mistakes;
+	long	total_pairs;
 	int		i;
 	int		j;
 
@@ -29,12 +29,12 @@ float	ps_disorder(char **nums, int size)
 		j = i + 1;
 		while (j < size)
 		{
-			if (atoi(nums[i]) > atoi(nums[j]))
+			if (values[i] > values[j])
 				mistakes++;
 			total_pairs++;
 			j++;
 		}
 		i++;
 	}
-	return (mistakes / total_pairs);
+	return (mistakes * 10000 / total_pairs);
 }

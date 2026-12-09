@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   stack_swap.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abeaudoi <abeaudoi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 09:05:16 by abeaudoi          #+#    #+#             */
 /*   Updated: 2026/12/09 19:29:22 by baantoin         ###   ########.fr       */
@@ -25,25 +25,34 @@ static int	ps_swap(t_stack *stack)
 	return (1);
 }
 
-void	sa(t_stack *stack_a)
+int	sa(t_stack *stack_a)
 {
-	if (ps_swap(stack_a))
-		ps_printf("sa\n");
+	if (!ps_swap(stack_a))
+		return (0);
+	if (ps_printf("sa\n") == -1)
+		return (-1);
+	return (0);
 }
 
-void	sb(t_stack *stack_b)
+int	sb(t_stack *stack_b)
 {
-	if (ps_swap(stack_b))
-		ps_printf("sb\n");
+	if (!ps_swap(stack_b))
+		return (0);
+	if (ps_printf("sb\n") == -1)
+		return (-1);
+	return (0);
 }
 
-void	ss(t_stack *stack_a, t_stack *stack_b)
+int	ss(t_stack *stack_a, t_stack *stack_b)
 {
 	int	temp_a;
 	int	temp_b;
 
 	temp_a = ps_swap(stack_a);
 	temp_b = ps_swap(stack_b);
-	if (temp_a || temp_b)
-		ps_printf("ss\n");
+	if (!temp_a && !temp_b)
+		return (0);
+	if (ps_printf("ss\n") == -1)
+		return (-1);
+	return (0);
 }

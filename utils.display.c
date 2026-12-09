@@ -6,30 +6,45 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:11:55 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/09 13:23:53 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/09 19:51:39 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ps_printf.h"
+#include "push_swap.h"
 
-void	ps_display_disorder(float disorder)
+int	ps_display_disorder(long disorder)
 {
-	int	calcul;
-
-	calcul = ((disorder * 100) * 100);
-	ps_printf("[bench] disorder:   ");
-	ps_printf("%d.", calcul / 100);
-	ps_printf("%d%%\n", calcul % 100);
+	if (ps_putstr_fd("[bench] disorder:  ", 2) == -1
+		|| ps_putnbr_fd(disorder / 100, 2) == -1
+		|| ps_putchar_fd('.', 2) == -1)
+		return (-1);
+	if (disorder % 100 < 10 && ps_putchar_fd('0', 2) == -1)
+		return (-1);
+	if (ps_putnbr_fd(disorder % 100, 2) == -1
+		|| ps_putstr_fd("%\n", 2) == -1)
+		return (-1);
+	return (0);
 }
 
-void	ps_display_strategy(int strategy)
+static char	*ps_strategy_name(int strategy, long disorder)
 {
-	if (strategy == 2)
-		ps_printf("[bench] strategy:   Adaptive / O(n)");
 	if (strategy == 3)
-		ps_printf("[bench] strategy:   Simple / O(n)");
+		return ("Simple / O(n²)\n");
 	if (strategy == 4)
-		ps_printf("[bench] strategy:   Medium / O(n√n)");
+		return ("Medium / O(n√n)\n");
 	if (strategy == 5)
-		ps_printf("[bench] strategy:   Complex / O(nlogn)");
+		return ("Complex / O(n log n)\n");
+	if (disorder < 2000)
+		return ("Adaptive / O(n²)\n");
+	if (disorder < 5000)
+		return ("Adaptive / O(n√n)\n");
+	return ("Adaptive / O(n log n)\n");
+}
+
+int	ps_display_strategy(int strategy, long disorder)
+{
+	if (ps_putstr_fd("[bench] strategy:  ", 2) == -1
+		|| ps_putstr_fd(ps_strategy_name(strategy, disorder), 2) == -1)
+		return (-1);
+	return (0);
 }

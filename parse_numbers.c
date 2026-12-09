@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-int	ps_count_numbers(int pos, char **av)
+static int	ps_count_numbers(int pos, char **av)
 {
 	int	total;
 	int	words;
@@ -73,19 +73,4 @@ char	**ps_get_numbers(int pos, char **av)
 		pos++;
 	}
 	return (nums);
-}
-
-float	ps_get_disorder(char **av)
-{
-	char	**nums;
-	float	disorder;
-	int		pos;
-	int		size;
-
-	disorder = 0;
-	pos = ps_parse_flags(av);
-	nums = ps_get_numbers(pos, av);
-	size = ps_count_numbers(pos, nums) + 1;
-	disorder = ps_disorder(nums, size);
-	return (disorder);
 }
