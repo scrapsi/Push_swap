@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:48:32 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/09 15:56:50 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:05:43 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,20 +15,50 @@
 void	bubble_sort(t_stack *stack_a, t_stack *stack_b, int size)
 {
 	int	i;
+	int	j;
+	int	test;
 
 	i = 0;
-	while (i < stack_a->size - 1)
+	test = 0;
+	while (i < stack_a->size)
 	{
-		if (stack_a->data[i] > stack_a->data[i + 1])
-			pb(stack_a, stack_b);
-		else
-			rra(stack_a);
+		j = 0;
+		while (j < stack_a->size - 1)
+		{
+			if (stack_a->data[j] > stack_a->data[j + 1])
+			{
+				pb(stack_a, stack_b);
+				while (test < stack_b->size)
+				{
+					printf("nb : %d\n", stack_b->data[test]);
+					test++;
+				}
+				test = 0;
+			}
+			else
+			{
+				rra(stack_a);
+				// while (test < stack_a->size)
+				//{
+				//	printf("%d\n", stack_a->data[test]);
+				//	test++;
+				//}
+				// test = 0;
+			}
+			j++;
+		}
 		i++;
 	}
 	i = 0;
-	while (i < size - 1)
+	while (i < size)
 	{
 		pa(stack_a, stack_b);
+		i++;
+	}
+	i = 0;
+	while (i < size)
+	{
+		printf("%d", stack_a->data[i]);
 		i++;
 	}
 }

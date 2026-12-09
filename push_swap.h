@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:14:09 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/09 15:52:36 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:05:10 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,18 +45,20 @@ void	ps_display_disorder(float disorder);
 void	ps_display_strategy(int strategy);
 int		ps_count_numbers(int pos, char **av);
 
-t_stack	*init_stack_a(int size, char **av);
+t_stack	*init_stack_a(int size, char **nums);
 t_stack	*init_stack_b(int size);
 void	pa(t_stack *stack_a, t_stack *stack_b);
 void	pb(t_stack *stack_a, t_stack *stack_b);
-void	rra(t_stack *num);
-void	rrb(t_stack *num);
+void	rra(t_stack *stack_a);
+void	rrb(t_stack *stack_b);
 void	rrr(t_stack *stack_a, t_stack *stack_b);
-void	ra(t_stack *num);
-void	rb(t_stack *num);
+void	ra(t_stack *stack_a);
+void	rb(t_stack *stack_b);
 void	rr(t_stack *stack_a, t_stack *stack_b);
-void	sa(t_stack *num);
-void	sb(t_stack *num);
+void	sa(t_stack *stack_a);
+void	sb(t_stack *stack_b);
 void	ss(t_stack *stack_a, t_stack *stack_b);
+
+void	bubble_sort(t_stack *stack_a, t_stack *stack_b, int size);
 
 #endif

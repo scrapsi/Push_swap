@@ -6,13 +6,13 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:03:43 by abeaudoi          #+#    #+#             */
-/*   Updated: 2026/12/09 15:26:55 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:39:47 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_stack	*init_stack_a(int size, char **av)
+t_stack	*init_stack_a(int size, char **nums)
 {
 	t_stack	*stack_a;
 	int		i;
@@ -29,10 +29,10 @@ t_stack	*init_stack_a(int size, char **av)
 		free(stack_a);
 		return (NULL);
 	}
-	i = 1;
+	i = 0;
 	while (i < size)
 	{
-		stack_a->data[i - 1] = ps_atoi(av[i]);
+		stack_a->data[i] = ps_atoi(nums[i]);
 		i++;
 	}
 	return (stack_a);

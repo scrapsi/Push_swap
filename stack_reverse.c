@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 16:54:24 by abeaudoi          #+#    #+#             */
-/*   Updated: 2026/12/09 15:40:40 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:01:26 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@ void	rra(t_stack *stack_a)
 	int	size;
 	int	i;
 
+	if (!stack_a || stack_a->size < 2)
+		return ;
 	i = 1;
 	size = stack_a->size;
 	first = stack_a->data[size - 1];
