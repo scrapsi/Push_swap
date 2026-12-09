@@ -6,13 +6,14 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:14:09 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/08 18:31:58 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/09 09:40:39 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
+# include <stdio.h>
 # include <stdlib.h>
 
 int		ps_parse_flags(char **av);
@@ -20,7 +21,7 @@ int		ps_has_bench(char **av);
 int		ps_get_strategy(char **av);
 char	**ps_get_numbers(int pos, char **av);
 int		ps_check_numbers(char **nums);
-long	ps_disorder(int *values, int size);
+float	ps_disorder(char **nums, int size);
 int		ps_error(void);
 void	ps_free_tab(char **tab);
 char	**ps_split(char const *str, char c);
@@ -32,5 +33,6 @@ int		ps_isdigit(int c);
 void	ps_putchar_fd(char c, int fd);
 void	ps_putstr_fd(char *str, int fd);
 void	ps_putnbr_fd(long n, int fd);
+int		ps_get_disorder(char **av);
 
 #endif

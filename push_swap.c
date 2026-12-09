@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:17:53 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/08 18:31:57 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/09 09:49:02 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,10 @@ static int	ps_validate_input(int ac, char **av)
 
 int	main(int ac, char **av)
 {
+	int	disorder;
+
 	if (ps_validate_input(ac, av) == 1)
 		return (ps_error());
+	disorder = ps_get_disorder(av);
 	return (0);
 }
