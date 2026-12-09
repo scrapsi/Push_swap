@@ -17,14 +17,14 @@
 # include <unistd.h>
 
 int	ps_printf(const char *str, ...);
-int	ft_parse(va_list args, const char *str);
-int	ft_conversion(va_list args, char format);
-int	ft_valid_conversion(char format);
-int	ft_putchar(char c);
-int	ft_putstr(const char *str);
-int	ft_putnbr_base_signed(long int n, const char *base);
-int	ft_putnbr_base_unsigned(unsigned long int n, const char *base);
-int	ft_putptr(void *ptr);
-int	ft_strlen(const char *s);
+int	ps_parse(va_list args, const char *str);
+int	ps_conversion(va_list args, char format);
+int	ps_valid_conversion(char format);
+int	ps_putchar(char c);
+int	ps_putstr(const char *str);
+int	ps_putnbr_base_signed(long int n, const char *base);
+int	ps_putnbr_base_unsigned(unsigned long int n, const char *base);
+int	ps_putptr(void *ptr);
+int	ps_strlen(const char *s);
 
 #endif

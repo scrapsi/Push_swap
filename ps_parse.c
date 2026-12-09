@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_parse.c                                         :+:      :+:    :+:   */
+/*   ps_parse.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -12,24 +12,24 @@
 
 #include "ps_printf.h"
 
-static int	ft_handle_percent(va_list args, const char *str, int *i)
+static int	ps_handle_percent(va_list args, const char *str, int *i)
 {
 	int	tmp;
 
 	if (str[*i + 1] == '\0')
 		return (-1);
-	if (ft_valid_conversion(str[*i + 1]))
+	if (ps_valid_conversion(str[*i + 1]))
 	{
-		tmp = ft_conversion(args, str[*i + 1]);
+		tmp = ps_conversion(args, str[*i + 1]);
 		(*i)++;
 		return (tmp);
 	}
-	if (ft_putchar('%') == -1)
+	if (ps_putchar('%') == -1)
 		return (-1);
 	return (1);
 }
 
-int	ft_parse(va_list args, const char *str)
+int	ps_parse(va_list args, const char *str)
 {
 	int	i;
 	int	len;
@@ -40,9 +40,9 @@ int	ft_parse(va_list args, const char *str)
 	while (str[i])
 	{
 		if (str[i] == '%')
-			tmp = ft_handle_percent(args, str, &i);
+			tmp = ps_handle_percent(args, str, &i);
 		else
-			tmp = ft_putchar(str[i]);
+			tmp = ps_putchar(str[i]);
 		if (tmp == -1)
 			return (-1);
 		len += tmp;

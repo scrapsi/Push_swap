@@ -45,16 +45,6 @@ int	ps_strcmp(const char *s1, const char *s2)
 	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
 }
 
-size_t	ps_strlen(const char *str)
-{
-	size_t	len;
-
-	len = 0;
-	while (str[len])
-		len++;
-	return (len);
-}
-
 int	ps_isdigit(int c)
 {
 	return (c >= '0' && c <= '9');

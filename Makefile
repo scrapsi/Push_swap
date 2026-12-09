@@ -35,14 +35,14 @@ SRC = push_swap.c \
 	utils_split.c \
 	utils_str.c \
 	ps_printf.c \
-	ft_parse.c \
-	ft_conversion.c \
-	ft_valid_conversion.c \
-	ft_putchar.c \
-	ft_putstr.c \
-	ft_putnbr.c \
-	ft_putptr.c \
-	ft_strlen.c
+	ps_parse.c \
+	ps_conversion.c \
+	ps_valid_conversion.c \
+	ps_putchar.c \
+	ps_putstr.c \
+	ps_putnbr.c \
+	ps_putptr.c \
+	ps_strlen.c
 
 OBJS = $(SRC:.c=.o)
 

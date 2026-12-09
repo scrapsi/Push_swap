@@ -20,7 +20,7 @@ int	ps_printf(const char *str, ...)
 	if (!str)
 		return (-1);
 	va_start(args, str);
-	len = ft_parse(args, str);
+	len = ps_parse(args, str);
 	va_end(args);
 	return (len);
 }

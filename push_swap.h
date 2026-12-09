@@ -37,7 +37,6 @@ char	**ps_split(char const *str, char c);
 int		ps_count_words(const char *str, char c);
 long	ps_atoi(const char *str);
 int		ps_strcmp(const char *s1, const char *s2);
-size_t	ps_strlen(const char *str);
 int		ps_isdigit(int c);
 int		ps_putchar_fd(char c, int fd);
 int		ps_putstr_fd(char *str, int fd);

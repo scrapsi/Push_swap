@@ -1,29 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_valid_conversion.c                              :+:      :+:    :+:   */
+/*   ps_putstr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/24 09:27:02 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/09 12:53:37 by baantoin         ###   ########.fr       */
+/*   Created: 2026/11/24 09:24:04 by baantoin          #+#    #+#             */
+/*   Updated: 2026/12/09 10:33:49 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ps_printf.h"
 
-int	ft_valid_conversion(char format)
+int	ps_putstr(const char *str)
 {
-	const char	*conversion;
-	int			i;
+	int	len;
 
-	conversion = "cspfdiuxX%";
-	i = 0;
-	while (conversion[i])
+	len = 0;
+	if (!str)
+		return (ps_putstr("(null)"));
+	while (str[len])
 	{
-		if (conversion[i] == format)
-			return (1);
-		i++;
+		if (ps_putchar(str[len]) == -1)
+			return (-1);
+		len++;
 	}
-	return (0);
+	return (len);
 }
