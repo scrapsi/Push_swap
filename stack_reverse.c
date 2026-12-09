@@ -13,47 +13,43 @@
 #include "ps_printf.h"
 #include "push_swap.h"
 
-void	rra(t_stack *stack_a)
+static int	ps_reverse_rotate(t_stack *stack)
 {
-	int	first;
-	int	size;
+	int	last;
 	int	i;
 
-	if (!stack_a || stack_a->size < 2)
-		return ;
-	i = 1;
-	size = stack_a->size;
-	first = stack_a->data[size - 1];
-	while (i < size)
+	if (!stack || stack->size < 2)
+		return (0);
+	last = stack->data[stack->size - 1];
+	i = stack->size - 1;
+	while (i > 0)
 	{
-		stack_a->data[size - i] = stack_a->data[size - i - 1];
-		i++;
+		stack->data[i] = stack->data[i - 1];
+		i--;
 	}
-	stack_a->data[0] = first;
-	ps_printf("rra\n");
+	stack->data[0] = last;
+	return (1);
+}
+
+void	rra(t_stack *stack_a)
+{
+	if (ps_reverse_rotate(stack_a))
+		ps_printf("rra\n");
 }
 
 void	rrb(t_stack *stack_b)
 {
-	int	first;
-	int	size;
-	int	i;
-
-	i = 1;
-	size = stack_b->size;
-	first = stack_b->data[size - 1];
-	while (i < size)
-	{
-		stack_b->data[size - i] = stack_b->data[size - i - 1];
-		i++;
-	}
-	stack_b->data[0] = first;
-	ps_printf("rrb\n");
+	if (ps_reverse_rotate(stack_b))
+		ps_printf("rrb\n");
 }
 
 void	rrr(t_stack *stack_a, t_stack *stack_b)
 {
-	rra(stack_a);
-	rrb(stack_b);
-	ps_printf("rrr\n");
+	int	moved_a;
+	int	moved_b;
+
+	moved_a = ps_reverse_rotate(stack_a);
+	moved_b = ps_reverse_rotate(stack_b);
+	if (moved_a || moved_b)
+		ps_printf("rrr\n");
 }

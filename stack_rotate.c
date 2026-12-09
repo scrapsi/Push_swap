@@ -6,52 +6,50 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:14:02 by abeaudoi          #+#    #+#             */
-/*   Updated: 2026/12/09 15:41:40 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/09 19:28:38 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ps_printf.h"
 #include "push_swap.h"
 
-void	ra(t_stack *stack_a)
+static int	ps_rotate(t_stack *stack)
 {
-	int	last;
-	int	size;
+	int	first;
 	int	i;
 
+	if (!stack || stack->size < 2)
+		return (0);
+	first = stack->data[0];
 	i = 0;
-	size = stack_a->size;
-	last = stack_a->data[0];
-	while (i < size - 1)
+	while (i < stack->size - 1)
 	{
-		stack_a->data[i] = stack_a->data[i + 1];
+		stack->data[i] = stack->data[i + 1];
 		i++;
 	}
-	stack_a->data[size - 1] = last;
-	ps_printf("ra\n");
+	stack->data[stack->size - 1] = first;
+	return (1);
+}
+
+void	ra(t_stack *stack_a)
+{
+	if (ps_rotate(stack_a))
+		ps_printf("ra\n");
 }
 
 void	rb(t_stack *stack_b)
 {
-	int	last;
-	int	size;
-	int	i;
-
-	i = 0;
-	size = stack_b->size;
-	last = stack_b->data[0];
-	while (i < size - 1)
-	{
-		stack_b->data[i] = stack_b->data[i + 1];
-		i++;
-	}
-	stack_b->data[size - 1] = last;
-	ps_printf("rb\n");
+	if (ps_rotate(stack_b))
+		ps_printf("rb\n");
 }
 
 void	rr(t_stack *stack_a, t_stack *stack_b)
 {
-	ra(stack_a);
-	rb(stack_b);
-	ps_printf("rr\n");
+	int	temp_a;
+	int	temp_b;
+
+	temp_a = ps_rotate(stack_a);
+	temp_b = ps_rotate(stack_b);
+	if (temp_a || temp_b)
+		ps_printf("rr\n");
 }

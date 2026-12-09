@@ -6,57 +6,46 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:07:05 by abeaudoi          #+#    #+#             */
-/*   Updated: 2026/12/09 18:05:08 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/09 19:29:36 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ps_printf.h"
 #include "push_swap.h"
 
-void	pa(t_stack *stack_a, t_stack *stack_b)
+static void	ps_push(t_stack *dst, t_stack *src)
 {
-	int	*new;
 	int	i;
 
+	i = dst->size;
+	while (i > 0)
+	{
+		dst->data[i] = dst->data[i - 1];
+		i--;
+	}
+	dst->data[0] = src->data[0];
+	dst->size++;
+	i = 0;
+	while (i < src->size - 1)
+	{
+		src->data[i] = src->data[i + 1];
+		i++;
+	}
+	src->size--;
+}
+
+void	pa(t_stack *stack_a, t_stack *stack_b)
+{
 	if (!stack_a || !stack_b || stack_b->size == 0)
 		return ;
-	new = malloc(sizeof(int) * (stack_a->size + 1));
-	if (!new)
-		return ;
-	new[0] = stack_b->data[0];
-	i = -1;
-	while (i++ < stack_a->size)
-		new[i + 1] = stack_a->data[i];
-	i = -1;
-	while (i++ < stack_b->size - 1)
-		stack_b->data[i] = stack_b->data[i + 1];
-	stack_a->size++;
-	stack_b->size--;
-	free(stack_a->data);
-	stack_a->data = new;
+	ps_push(stack_a, stack_b);
 	ps_printf("pa\n");
 }
 
 void	pb(t_stack *stack_a, t_stack *stack_b)
 {
-	int	*new;
-	int	i;
-
 	if (!stack_a || !stack_b || stack_a->size == 0)
 		return ;
-	new = malloc(sizeof(int) * (stack_b->size + 1));
-	if (!new)
-		return ;
-	new[0] = stack_a->data[0];
-	i = -1;
-	while (i++ < stack_b->size)
-		new[i + 1] = stack_b->data[i];
-	i = -1;
-	while (i++ < stack_a->size - 1)
-		stack_a->data[i] = stack_a->data[i + 1];
-	stack_a->size--;
-	stack_b->size++;
-	free(stack_b->data);
-	stack_b->data = new;
+	ps_push(stack_b, stack_a);
 	ps_printf("pb\n");
 }
