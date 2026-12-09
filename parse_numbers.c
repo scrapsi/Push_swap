@@ -6,13 +6,13 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 16:07:14 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/09 13:03:01 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:58:52 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	ps_count_numbers(int pos, char **av)
+int	ps_count_numbers(int pos, char **av)
 {
 	int	total;
 	int	words;

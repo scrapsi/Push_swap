@@ -6,32 +6,51 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:03:43 by abeaudoi          #+#    #+#             */
-/*   Updated: 2026/12/09 13:29:25 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/09 15:26:55 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_stack_a	*init_stack(int ac, char **av)
+t_stack	*init_stack_a(int size, char **av)
 {
-	t_stack_a	*num;
-	int			i;
+	t_stack	*stack_a;
+	int		i;
 
-	num = malloc(sizeof(t_stack_a));
-	if (!num)
+	if (size < 2)
 		return (NULL);
-	num->size = ac - 1;
-	num->data = malloc(sizeof(int) * num->size);
-	if (!num->data)
+	stack_a = malloc(sizeof(t_stack));
+	if (!stack_a)
+		return (NULL);
+	stack_a->size = size;
+	stack_a->data = malloc(sizeof(int) * stack_a->size);
+	if (!stack_a->data)
 	{
-		free(num);
+		free(stack_a);
 		return (NULL);
 	}
 	i = 1;
-	while (i < ac)
+	while (i < size)
 	{
-		num->data[i - 1] = ps_atoi(av[i]);
+		stack_a->data[i - 1] = ps_atoi(av[i]);
 		i++;
 	}
-	return (num);
+	return (stack_a);
+}
+
+t_stack	*init_stack_b(int size)
+{
+	t_stack	*stack_b;
+
+	stack_b = malloc(sizeof(t_stack));
+	if (!stack_b)
+		return (NULL);
+	stack_b->size = 0;
+	stack_b->data = malloc(sizeof(int) * size);
+	if (!stack_b->data)
+	{
+		free(stack_b);
+		return (NULL);
+	}
+	return (stack_b);
 }

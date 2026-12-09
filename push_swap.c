@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:17:53 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/09 13:23:44 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/09 15:29:37 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,9 +36,20 @@ static int	ps_validate_input(int ac, char **av)
 
 int	main(int ac, char **av)
 {
+	char	**nums;
+	int		pos;
+	t_stack	*stack_a;
+	t_stack	*stack_b;
+
 	if (ps_validate_input(ac, av) == 1)
 		return (ps_error());
+	pos = ps_parse_flags(av);
+	nums = ps_get_numbers(pos, av);
+	printf("numbers : {%d}\n", ps_count_numbers(pos, av));
 	ps_display_disorder(ps_get_disorder(av)); // display bench
 	ps_display_strategy(ps_get_strategy(av)); // display bench
+	stack_a = init_stack_a(ps_count_numbers(pos, av), av);
+	stack_b = init_stack_b(ps_count_numbers(pos, av));
+	
 	return (0);
 }

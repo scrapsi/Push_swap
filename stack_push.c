@@ -6,57 +6,57 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:07:05 by abeaudoi          #+#    #+#             */
-/*   Updated: 2026/12/09 11:15:58 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/09 15:56:25 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ps_printf.h"
 #include "push_swap.h"
 
-void	pa(t_stack_a *num_a, t_stack_b *num_b)
+void	pa(t_stack *stack_a, t_stack *stack_b)
 {
 	int	*new;
 	int	i;
 
-	if (!num_b || !num_a || num_b->size == 0)
+	if (!stack_b || !stack_a || stack_b->size == 0)
 		return ;
-	new = malloc(sizeof(int) * (num_a->size + 1));
+	new = malloc(sizeof(int) * (stack_a->size + 1));
 	if (!new)
 		return ;
-	i = 1;
-	new[0] = num_b->data[0];
-	while (i++ <= num_a->size)
-		new[i] = num_a->data[i - 1];
 	i = 0;
-	while (i++ < num_b->size - 1)
-		num_b->data[i] = num_b->data[i + 1];
-	num_a->size = num_a->size + 1;
-	num_b->size = num_b->size - 1;
-	free(num_a->data);
-	num_a->data = new;
+	new[0] = stack_b->data[0];
+	while (i++ <= stack_a->size)
+		new[i] = stack_a->data[i - 1];
+	i = 0;
+	while (i++ < stack_b->size - 1)
+		stack_b->data[i] = stack_b->data[i + 1];
+	stack_a->size = stack_a->size + 1;
+	stack_b->size = stack_b->size - 1;
+	free(stack_a->data);
+	stack_a->data = new;
 	ps_printf("pa\n");
 }
 
-void	pb(t_stack_a *num_a, t_stack_b *num_b)
+void	pb(t_stack *stack_a, t_stack *stack_b)
 {
 	int	*new;
 	int	i;
 
-	if (!num_b || !num_a || num_a->size == 0)
+	if (!stack_b || !stack_a || stack_a->size == 0)
 		return ;
-	new = malloc(sizeof(int) * (num_b->size + 1));
+	new = malloc(sizeof(int) * (stack_b->size + 1));
 	if (!new)
 		return ;
-	i = 1;
-	new[0] = num_a->data[0];
-	while (i++ <= num_b->size)
-		new[i] = num_b->data[i - 1];
 	i = 0;
-	while (i++ < num_a->size - 1)
-		num_a->data[i] = num_a->data[i + 1];
-	num_b->size = num_b->size + 1;
-	num_a->size = num_a->size - 1;
-	free(num_b->data);
-	num_b->data = new;
+	new[0] = stack_a->data[0];
+	while (i++ <= stack_b->size)
+		new[i] = stack_b->data[i - 1];
+	i = 0;
+	while (i++ < stack_a->size - 1)
+		stack_a->data[i] = stack_a->data[i + 1];
+	stack_b->size = stack_b->size + 1;
+	stack_a->size = stack_a->size - 1;
+	free(stack_b->data);
+	stack_b->data = new;
 	ps_printf("pb\n");
 }
