@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 16:07:14 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/09 09:48:56 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/09 13:03:01 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ char	**ps_get_numbers(int pos, char **av)
 	return (nums);
 }
 
-int	ps_get_disorder(char **av)
+float	ps_get_disorder(char **av)
 {
 	char	**nums;
 	float	disorder;
@@ -87,6 +87,5 @@ int	ps_get_disorder(char **av)
 	nums = ps_get_numbers(pos, av);
 	size = ps_count_numbers(pos, nums) + 1;
 	disorder = ps_disorder(nums, size);
-	printf("disorder : {%f}\n", disorder);
 	return (disorder);
 }

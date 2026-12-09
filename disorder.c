@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 16:05:35 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/09 09:43:27 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/09 13:00:22 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,5 @@ float	ps_disorder(char **nums, int size)
 		}
 		i++;
 	}
-	printf("mistakes : %f\n", mistakes);
-	printf("total_pairs : %f\n", total_pairs);
 	return (mistakes / total_pairs);
 }
