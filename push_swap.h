@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:14:09 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/10 13:34:25 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 13:43:26 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,17 +62,17 @@ int		ps_display_strategy(int strategy);
 t_stack	*init_stack_a(int size, char **nums);
 t_stack	*init_stack_b(int size);
 void	ps_free_stack(t_stack *stack);
-int		pa(t_stack *stack_a, t_stack *stack_b);
-int		pb(t_stack *stack_a, t_stack *stack_b);
-int		rra(t_stack *stack_a);
-int		rrb(t_stack *stack_b);
-int		rrr(t_stack *stack_a, t_stack *stack_b);
-int		ra(t_stack *stack_a);
-int		rb(t_stack *stack_b);
-int		rr(t_stack *stack_a, t_stack *stack_b);
-int		sa(t_stack *stack_a);
-int		sb(t_stack *stack_b);
-int		ss(t_stack *stack_a, t_stack *stack_b);
+int		pa(t_stack *stack_a, t_stack *stack_b, t_count count);
+int		pb(t_stack *stack_a, t_stack *stack_b, t_count *count);
+int		rra(t_stack *stack_a, t_count *count);
+int		rrb(t_stack *stack_b, t_count *count);
+int		rrr(t_stack *stack_a, t_stack *stack_b, t_count *count);
+int		ra(t_stack *stack_a, t_count *count);
+int		rb(t_stack *stack_b, t_count *count);
+int		rr(t_stack *stack_a, t_stack *stack_b, t_count *count);
+int		sa(t_stack *stack_a, t_count *count);
+int		sb(t_stack *stack_b, t_count *count);
+int		ss(t_stack *stack_a, t_stack *stack_b, t_count *count);
 
 int		sort_simple(t_stack *stack_a, t_stack *stack_b, int size);
 
