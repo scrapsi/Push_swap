@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:17:53 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/10 13:25:58 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 15:14:51 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,9 @@ int	main(int ac, char **av)
 	int		pos;
 	t_stack	*stack_a;
 	t_stack	*stack_b;
+	t_count	count;
 
+	ps_memset(&count, 0, sizeof(count));
 	if (ps_validate_input(ac, av) == 1)
 		return (ps_error());
 	pos = ps_parse_flags(av);
@@ -51,6 +53,7 @@ int	main(int ac, char **av)
 	stack_a = init_stack_a(ps_count_numbers(pos, av), nums);
 	stack_b = init_stack_b(ps_count_numbers(pos, av));
 	printf("\nsize : %d\n", ps_count_numbers(pos, av));
-	sort_simple(stack_a, stack_b, ps_count_numbers(pos, av));
+	sort_simple(stack_a, stack_b, &count, ps_count_numbers(pos, av));
+	ps_display_all_methods(&count);
 	return (0);
 }

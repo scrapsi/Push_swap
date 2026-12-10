@@ -6,7 +6,7 @@
 #    By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/13 14:42:30 by baantoin          #+#    #+#              #
-#    Updated: 2026/12/08 09:51:59 by baantoin         ###   ########.fr        #
+#    Updated: 2026/12/10 14:29:52 by baantoin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -29,7 +29,7 @@ SRC = push_swap.c \
 	sort_simple.c \
 	sort_medium.c \
 	sort_complex.c \
-	utils.display.c \
+	utils_display.c \
 	utils_print.c \
 	utils_program.c \
 	utils_split.c \

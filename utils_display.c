@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.display.c                                    :+:      :+:    :+:   */
+/*   utils_display.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:11:55 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/09 19:51:39 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 15:07:08 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,21 +24,29 @@ int	ps_display_disorder(long disorder)
 	return (0);
 }
 
-static char	*ps_strategy_name(int strategy)
-{
-	if (strategy == 3)
-		return ("Simple / O(n²)\n");
-	if (strategy == 4)
-		return ("Medium / O(n√n)\n");
-	if (strategy == 5)
-		return ("Complex / O(n log n)\n");
-	return ("Adaptive\n");
-}
-
 int	ps_display_strategy(int strategy)
 {
-	if (ps_putstr_fd("[bench] strategy:  ", 2) == -1
-		|| ps_putstr_fd(ps_strategy_name(strategy), 2) == -1)
+	if (ps_putstr_fd("[bench] strategy:  ", 2) == -1)
+		return (-1);
+	if (strategy == 3)
+	{
+		if (ps_putstr_fd("Simple / O(n²)\n", 2) == -1)
+			return (-1);
+		return (0);
+	}
+	if (strategy == 4)
+	{
+		if (ps_putstr_fd("Medium / O(n√n)\n", 2) == -1)
+			return (-1);
+		return (0);
+	}
+	if (strategy == 5)
+	{
+		if (ps_putstr_fd("Complex / O(n log n)\n", 2) == -1)
+			return (-1);
+		return (0);
+	}
+	if (ps_putstr_fd("Adaptive\n", 2) == -1)
 		return (-1);
 	return (0);
 }
