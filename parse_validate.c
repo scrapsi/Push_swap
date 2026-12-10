@@ -60,3 +60,24 @@ int	check_numbers(char **nums)
 	}
 	return (0);
 }
+
+int	validate_input(int ac, char **av)
+{
+	int		pos;
+	int		status;
+	char	**nums;
+
+	if (ac == 1)
+		return (1);
+	pos = parse_flags(av);
+	if (pos == -1)
+		return (1);
+	if (!av[pos])
+		return (1);
+	nums = get_numbers(pos, av);
+	if (!nums)
+		return (1);
+	status = check_numbers(nums);
+	free_tab(nums);
+	return (status);
+}

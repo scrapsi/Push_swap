@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   display_method.c                                   :+:      :+:    :+:   */
+/*   bench_ops.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -21,11 +21,11 @@ static int	put_op(char *label, long value)
 
 static int	display_swap_push_line(t_count *count)
 {
-	if (put_op("[bench] sa:   ", count->sa) == -1
-		|| put_op("   sb:   ", count->sb) == -1
-		|| put_op("   ss:   ", count->ss) == -1
-		|| put_op("   pa:   ", count->pa) == -1
-		|| put_op("   pb:   ", count->pb) == -1
+	if (put_op("[bench] sa: ", count->sa) == -1
+		|| put_op(" sb: ", count->sb) == -1
+		|| put_op(" ss: ", count->ss) == -1
+		|| put_op(" pa: ", count->pa) == -1
+		|| put_op(" pb: ", count->pb) == -1
 		|| ps_putstr_fd("\n", 2) == -1)
 		return (-1);
 	return (0);
@@ -33,13 +33,12 @@ static int	display_swap_push_line(t_count *count)
 
 static int	display_rotate_reverse_line(t_count *count)
 {
-	if (put_op("[bench] ra:   ", count->ra) == -1
-		|| put_op("   rb:   ", count->rb) == -1
-		|| put_op("   rr:   ", count->rr) == -1
-		|| put_op("   rra:   ", count->rra) == -1
-		|| put_op("   rrb:   ", count->rrb) == -1
-		|| put_op("   rrr:   ", count->rrr) == -1
-		|| ps_putstr_fd("\n", 2) == -1)
+	if (put_op("[bench] ra: ", count->ra) == -1
+		|| put_op(" rb: ", count->rb) == -1
+		|| put_op(" rr: ", count->rr) == -1
+		|| put_op(" rra: ", count->rra) == -1
+		|| put_op(" rrb: ", count->rrb) == -1
+		|| put_op(" rrr: ", count->rrr) == -1)
 		return (-1);
 	return (0);
 }

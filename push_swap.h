@@ -13,7 +13,6 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include <stdio.h>
 # include <stdlib.h>
 
 typedef struct s_stack
@@ -48,10 +47,13 @@ int			count_numbers(int pos, char **av);
 char		**get_numbers(int pos, char **av);
 
 int			check_numbers(char **nums);
+int			validate_input(int ac, char **av);
 
 t_stack		*init_stack_a(int size, char **nums);
 t_stack		*init_stack_b(int size);
 void		free_stack(t_stack *stack);
+t_stack		*build_stack_a(char **av);
+int			free_stacks(t_stack *stack_a, t_stack *stack_b, int status);
 
 int			sa(t_stack *stack_a, t_count *count);
 int			sb(t_stack *stack_b, t_count *count);
@@ -69,24 +71,19 @@ int			rrb(t_stack *stack_b, t_count *count);
 int			rrr(t_stack *stack_a, t_stack *stack_b, t_count *count);
 
 long		calcul_disorder(int *values, int size);
-
 int			adaptative_sort(int disorder);
 
 int			sort_simple(t_stack *stack_a, t_stack *stack_b, t_count *count,
 				int size);
-
 int			sort_medium(t_stack *stack_a, t_stack *stack_b, t_count *count,
 				int size);
-
 int			sort_complex(t_stack *stack_a, t_stack *stack_b, t_count *count,
 				int size);
 
-void		display_bench(t_count *count, char **av, long disorder);
-
 int			display_disorder(long disorder);
-int			display_strategy(int strategy);
-
+int			display_strategy(int strategy, long disorder);
 int			display_total(t_count *count);
+void		display_bench(t_count *count, char **av, long disorder);
 
 int			display_all_methods(t_count *count);
 

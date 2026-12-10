@@ -23,30 +23,28 @@ SRC_PARSE	= parse_flags.c \
 			  parse_numbers.c \
 			  parse_validate.c
 
-SRC_STACK	= stack_init.c \
-			  stack_push.c \
-			  stack_swap.c \
-			  stack_rotate.c \
-			  stack_reverse.c
+SRC_STACK	= stack_manage.c
 
-SRC_SORT	= disorder.c \
-			  adaptative_sort.c \
+SRC_OPS		= op_swap.c \
+			  op_push.c \
+			  op_rotate.c \
+			  op_reverse_rotate.c
+
+SRC_SORT	= sort_adaptive.c \
 			  sort_simple.c \
 			  sort_medium.c \
 			  sort_complex.c
 
-SRC_BENCH	= display_bench.c \
-			  display_disorder_strategy.c \
-			  display_total.c \
-			  display_method.c
+SRC_BENCH	= bench_report.c \
+			  bench_ops.c
 
-SRC_UTILS	= utils.c \
+SRC_UTILS	= utils_libft.c \
 			  utils_print.c \
-			  utils_program.c \
+			  utils_error.c \
 			  utils_split.c
 
-SRC			= $(SRC_MAIN) $(SRC_PARSE) $(SRC_STACK) $(SRC_SORT) \
-			  $(SRC_BENCH) $(SRC_UTILS)
+SRC			= $(SRC_MAIN) $(SRC_PARSE) $(SRC_STACK) $(SRC_OPS) \
+			  $(SRC_SORT) $(SRC_BENCH) $(SRC_UTILS)
 
 OBJS		= $(SRC:.c=.o)
 

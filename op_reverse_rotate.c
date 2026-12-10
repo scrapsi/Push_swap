@@ -1,62 +1,68 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   stack_swap.c                                       :+:      :+:    :+:   */
+/*   op_reverse_rotate.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/08 09:05:16 by abeaudoi          #+#    #+#             */
-/*   Updated: 2026/12/10 17:27:54 by baantoin         ###   ########.fr       */
+/*   Created: 2026/12/08 16:54:24 by abeaudoi          #+#    #+#             */
+/*   Updated: 2026/12/10 17:27:48 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	swap(t_stack *stack)
+static int	reverse_rotate(t_stack *stack)
 {
-	int	temp;
+	int	last;
+	int	i;
 
 	if (!stack || stack->size < 2)
 		return (1);
-	temp = stack->data[0];
-	stack->data[0] = stack->data[1];
-	stack->data[1] = temp;
+	last = stack->data[stack->size - 1];
+	i = stack->size - 1;
+	while (i > 0)
+	{
+		stack->data[i] = stack->data[i - 1];
+		i--;
+	}
+	stack->data[0] = last;
 	return (0);
 }
 
-int	sa(t_stack *stack_a, t_count *count)
+int	rra(t_stack *stack_a, t_count *count)
 {
-	if (!count || swap(stack_a))
+	if (!count || reverse_rotate(stack_a))
 		return (1);
-	count->sa++;
-	if (ps_putstr_fd("sa\n", 1) == -1)
+	count->rra++;
+	if (ps_putstr_fd("rra\n", 1) == -1)
 		return (-1);
 	return (0);
 }
 
-int	sb(t_stack *stack_b, t_count *count)
+int	rrb(t_stack *stack_b, t_count *count)
 {
-	if (!count || swap(stack_b))
+	if (!count || reverse_rotate(stack_b))
 		return (1);
-	count->sb++;
-	if (ps_putstr_fd("sb\n", 1) == -1)
+	count->rrb++;
+	if (ps_putstr_fd("rrb\n", 1) == -1)
 		return (-1);
 	return (0);
 }
 
-int	ss(t_stack *stack_a, t_stack *stack_b, t_count *count)
+int	rrr(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
 	int	failed_a;
 	int	failed_b;
 
 	if (!count)
 		return (1);
-	failed_a = swap(stack_a);
-	failed_b = swap(stack_b);
+	failed_a = reverse_rotate(stack_a);
+	failed_b = reverse_rotate(stack_b);
 	if (failed_a && failed_b)
 		return (1);
-	count->ss++;
-	if (ps_putstr_fd("ss\n", 1) == -1)
+	count->rrr++;
+	if (ps_putstr_fd("rrr\n", 1) == -1)
 		return (-1);
 	return (0);
 }

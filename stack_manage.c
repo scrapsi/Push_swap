@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   stack_init.c                                       :+:      :+:    :+:   */
+/*   stack_manage.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -61,4 +61,24 @@ void	free_stack(t_stack *stack)
 		return ;
 	free(stack->data);
 	free(stack);
+}
+
+t_stack	*build_stack_a(char **av)
+{
+	char	**nums;
+	t_stack	*stack_a;
+
+	nums = get_numbers(parse_flags(av), av);
+	if (!nums)
+		return (NULL);
+	stack_a = init_stack_a(count_numbers(parse_flags(av), av), nums);
+	free_tab(nums);
+	return (stack_a);
+}
+
+int	free_stacks(t_stack *stack_a, t_stack *stack_b, int status)
+{
+	free_stack(stack_a);
+	free_stack(stack_b);
+	return (status);
 }
