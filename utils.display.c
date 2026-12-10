@@ -14,14 +14,12 @@
 
 int	ps_display_disorder(long disorder)
 {
-	if (ps_putstr_fd("[bench] disorder:  ", 2) == -1
-		|| ps_putnbr_fd(disorder / 100, 2) == -1
-		|| ps_putchar_fd('.', 2) == -1)
+	if (ps_putstr_fd("[bench] disorder:  ", 2) == -1 || ps_putnbr_fd(disorder
+			/ 100, 2) == -1 || ps_putchar_fd('.', 2) == -1)
 		return (-1);
 	if (disorder % 100 < 10 && ps_putchar_fd('0', 2) == -1)
 		return (-1);
-	if (ps_putnbr_fd(disorder % 100, 2) == -1
-		|| ps_putstr_fd("%\n", 2) == -1)
+	if (ps_putnbr_fd(disorder % 100, 2) == -1 || ps_putstr_fd("%\n", 2) == -1)
 		return (-1);
 	return (0);
 }

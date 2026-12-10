@@ -22,7 +22,7 @@ int	ps_putchar_fd(char c, int fd)
 
 int	ps_putstr_fd(char *str, int fd)
 {
-	int		len;
+	int	len;
 
 	if (!str)
 		return (0);
