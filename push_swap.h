@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:14:09 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/10 15:14:18 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 15:44:06 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,6 +82,7 @@ int			ps_display_reverse_method(t_count *count);
 int			ps_display_rotate_method(t_count *count);
 int			ps_display_swap_method(t_count *count);
 int			ps_display_all_methods(t_count *count);
+int			ps_display_total(t_count *count);
 
 void		*ps_memset(void *s, int c, size_t n);
 #endif

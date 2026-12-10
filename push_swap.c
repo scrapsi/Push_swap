@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:17:53 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/10 15:14:51 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 15:44:15 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,13 +47,12 @@ int	main(int ac, char **av)
 		return (ps_error());
 	pos = ps_parse_flags(av);
 	nums = ps_get_numbers(pos, av);
-	printf("numbers : {%d}\n", ps_count_numbers(pos, av));
-	ps_display_disorder(ps_get_disorder(av));
-	ps_display_strategy(ps_get_strategy(av));
 	stack_a = init_stack_a(ps_count_numbers(pos, av), nums);
 	stack_b = init_stack_b(ps_count_numbers(pos, av));
-	printf("\nsize : %d\n", ps_count_numbers(pos, av));
 	sort_simple(stack_a, stack_b, &count, ps_count_numbers(pos, av));
+	ps_display_disorder(ps_get_disorder(av));
+	ps_display_strategy(ps_get_strategy(av));
+	ps_display_total(&count);
 	ps_display_all_methods(&count);
 	return (0);
 }
