@@ -6,34 +6,50 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:48:32 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/09 19:50:52 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 13:21:39 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	bubble_sort(t_stack *stack_a, t_stack *stack_b, int size)
+static int	find_smalled(t_stack *stack_a)
 {
 	int	i;
-	int	j;
-	int	status;
+	int	little;
+	int	little_pos;
 
 	i = 0;
+	little = stack_a->data[i];
 	while (i < stack_a->size)
 	{
-		j = 0;
-		while (j < stack_a->size - 1)
+		if (stack_a->data[i] < little)
 		{
-			if (stack_a->data[j] > stack_a->data[j + 1])
-				status = pb(stack_a, stack_b);
-			else
-				status = rra(stack_a);
-			if (status == -1)
-				return (-1);
-			j++;
+			little = stack_a->data[i];
+			little_pos = i;
 		}
 		i++;
 	}
-	(void)size;
+	return (little_pos);
+}
+
+int	sort_simple(t_stack *stack_a, t_stack *stack_b, int size)
+{
+	int	i;
+	int	j;
+	int	little_pos;
+
+	i = 0;
+	j = 0;
+	while (j < size)
+	{
+		little_pos = find_smalled(stack_a);
+		while (little_pos < stack_a->size)
+		{
+			rra(stack_a);
+			little_pos++;
+		}
+		pb(stack_a, stack_b);
+		j++;
+	}
 	return (0);
 }

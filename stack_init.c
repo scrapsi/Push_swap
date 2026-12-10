@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack_init.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abeaudoi <abeaudoi@student.42.fr>          +#+  +:+       +#+        */
+/*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:03:43 by abeaudoi          #+#    #+#             */
-/*   Updated: 2026/12/09 17:39:47 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 13:24:34 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ t_stack	*init_stack_a(int size, char **nums)
 	t_stack	*stack_a;
 	int		i;
 
+	if (!nums || size <= 0)
+		return (NULL);
 	stack_a = malloc(sizeof(t_stack));
 	if (!stack_a)
 		return (NULL);

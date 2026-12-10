@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:14:09 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/09 19:36:54 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 12:55:19 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,5 +60,7 @@ int		sb(t_stack *stack_b);
 int		ss(t_stack *stack_a, t_stack *stack_b);
 
 int		bubble_sort(t_stack *stack_a, t_stack *stack_b, int size);
+
+int		find_smalled(t_stack *stack_a);
 
 #endif
