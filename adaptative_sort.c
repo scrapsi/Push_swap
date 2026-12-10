@@ -1,29 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ps_putstr.c                                        :+:      :+:    :+:   */
+/*   adaptative_sort.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/24 09:24:04 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/09 10:33:49 by baantoin         ###   ########.fr       */
+/*   Created: 2026/12/10 18:16:40 by baantoin          #+#    #+#             */
+/*   Updated: 2026/12/10 18:27:59 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ps_printf.h"
+#include "push_swap.h"
 
-int	ps_putstr(const char *str)
+int	adaptative_sort(int disorder)
 {
-	int	len;
-
-	len = 0;
-	if (!str)
-		return (ps_putstr("(null)"));
-	while (str[len])
-	{
-		if (ps_putchar(str[len]) == -1)
-			return (-1);
-		len++;
-	}
-	return (len);
+	printf("\ndissorder : %d\n", disorder);
+	if (disorder < 20)
+		return (3);
+	else if (disorder >= 20 && disorder < 50)
+		return (4);
+	else if (disorder >= 50)
+		return (5);
+	return (1);
 }

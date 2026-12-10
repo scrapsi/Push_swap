@@ -6,14 +6,13 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 16:54:24 by abeaudoi          #+#    #+#             */
-/*   Updated: 2026/12/10 13:36:05 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:27:48 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ps_printf.h"
 #include "push_swap.h"
 
-static int	ps_reverse_rotate(t_stack *stack)
+static int	reverse_rotate(t_stack *stack)
 {
 	int	last;
 	int	i;
@@ -33,19 +32,21 @@ static int	ps_reverse_rotate(t_stack *stack)
 
 int	rra(t_stack *stack_a, t_count *count)
 {
-	if (!count || ps_reverse_rotate(stack_a))
+	if (!count || reverse_rotate(stack_a))
 		return (1);
 	count->rra++;
-	ps_printf("rra\n");
+	if (ps_putstr_fd("rra\n", 2) == -1)
+		return (-1);
 	return (0);
 }
 
 int	rrb(t_stack *stack_b, t_count *count)
 {
-	if (!count || ps_reverse_rotate(stack_b))
+	if (!count || reverse_rotate(stack_b))
 		return (1);
 	count->rrb++;
-	ps_printf("rrb\n");
+	if (ps_putstr_fd("rrb\n", 2) == -1)
+		return (-1);
 	return (0);
 }
 
@@ -56,11 +57,12 @@ int	rrr(t_stack *stack_a, t_stack *stack_b, t_count *count)
 
 	if (!count)
 		return (1);
-	failed_a = ps_reverse_rotate(stack_a);
-	failed_b = ps_reverse_rotate(stack_b);
+	failed_a = reverse_rotate(stack_a);
+	failed_b = reverse_rotate(stack_b);
 	if (failed_a && failed_b)
 		return (1);
 	count->rrr++;
-	ps_printf("rrr\n");
+	if (ps_putstr_fd("rrr\n", 2) == -1)
+		return (-1);
 	return (0);
 }

@@ -6,20 +6,20 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 09:17:55 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/09 11:14:51 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 18:06:10 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	ps_is_flag(char *arg)
+static int	is_flag(char *arg)
 {
 	if (arg[0] == '-' && arg[1] == '-')
 		return (1);
 	return (0);
 }
 
-static int	ps_strategy_id(char *arg)
+int	strategy_id(char *arg)
 {
 	char	*strategies[4];
 	int		i;
@@ -38,7 +38,7 @@ static int	ps_strategy_id(char *arg)
 	return (1);
 }
 
-int	ps_parse_flags(char **av)
+int	parse_flags(char **av)
 {
 	int	pos;
 	int	bench_seen;
@@ -47,7 +47,7 @@ int	ps_parse_flags(char **av)
 	pos = 1;
 	bench_seen = 0;
 	strategy_seen = 0;
-	while (av[pos] && ps_is_flag(av[pos]))
+	while (av[pos] && is_flag(av[pos]))
 	{
 		if (ps_strcmp(av[pos], "--bench") == 0)
 		{
@@ -57,7 +57,7 @@ int	ps_parse_flags(char **av)
 		}
 		else
 		{
-			if (ps_strategy_id(av[pos]) == 1 || strategy_seen)
+			if (strategy_id(av[pos]) == 1 || strategy_seen)
 				return (-1);
 			strategy_seen = 1;
 		}
@@ -66,29 +66,29 @@ int	ps_parse_flags(char **av)
 	return (pos);
 }
 
-int	ps_has_bench(char **av)
+int	has_bench(char **av)
 {
 	int	i;
 
 	i = 1;
-	while (av[i] && ps_is_flag(av[i]))
+	while (av[i] && is_flag(av[i]))
 	{
 		if (ps_strcmp(av[i], "--bench") == 0)
-			return (1);
+			return (0);
 		i++;
 	}
-	return (0);
+	return (1);
 }
 
-int	ps_get_strategy(char **av)
+int	get_strategy(char **av)
 {
 	int	i;
 	int	strategy;
 
 	i = 1;
-	while (av[i] && ps_is_flag(av[i]))
+	while (av[i] && is_flag(av[i]))
 	{
-		strategy = ps_strategy_id(av[i]);
+		strategy = strategy_id(av[i]);
 		if (strategy != 1)
 			return (strategy);
 		i++;

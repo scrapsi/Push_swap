@@ -6,13 +6,13 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 14:30:07 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/10 15:52:54 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:07:09 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ps_display_push_method(t_count *count)
+int	display_push_method(t_count *count)
 {
 	if (!count)
 		return (-1);
@@ -24,7 +24,7 @@ int	ps_display_push_method(t_count *count)
 	return (0);
 }
 
-int	ps_display_reverse_method(t_count *count)
+int	display_reverse_method(t_count *count)
 {
 	if (!count)
 		return (-1);
@@ -38,7 +38,7 @@ int	ps_display_reverse_method(t_count *count)
 	return (0);
 }
 
-int	ps_display_rotate_method(t_count *count)
+int	display_rotate_method(t_count *count)
 {
 	if (!count)
 		return (-1);
@@ -48,13 +48,13 @@ int	ps_display_rotate_method(t_count *count)
 		|| ps_putnbr_fd(count->rb, 2) == -1
 		|| ps_putstr_fd("   rr:   ", 2) == -1
 		|| ps_putnbr_fd(count->rr, 2) == -1
-		|| ps_display_reverse_method(count) == -1
+		|| display_reverse_method(count) == -1
 		|| ps_putstr_fd("\n", 2) == -1)
 		return (-1);
 	return (0);
 }
 
-int	ps_display_swap_method(t_count *count)
+int	display_swap_method(t_count *count)
 {
 	if (!count)
 		return (-1);
@@ -64,18 +64,18 @@ int	ps_display_swap_method(t_count *count)
 		|| ps_putnbr_fd(count->sb, 2) == -1
 		|| ps_putstr_fd("   ss:   ", 2) == -1
 		|| ps_putnbr_fd(count->ss, 2) == -1
-		|| ps_display_push_method(count) == -1
+		|| display_push_method(count) == -1
 		|| ps_putstr_fd("\n", 2) == -1)
 		return (-1);
 	return (0);
 }
 
-int	ps_display_all_methods(t_count *count)
+int	display_all_methods(t_count *count)
 {
 	if (!count)
 		return (-1);
-	if (ps_display_swap_method(count) == -1
-		|| ps_display_rotate_method(count) == -1)
+	if (display_swap_method(count) == -1
+		|| display_rotate_method(count) == -1)
 		return (-1);
 	return (0);
 }

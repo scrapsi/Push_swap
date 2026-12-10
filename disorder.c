@@ -6,13 +6,13 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 16:05:35 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/10 14:01:59 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:06:55 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-long	ps_disorder(int *values, int size)
+long	calcul_disorder(int *values, int size)
 {
 	long	mistakes;
 	long	total_pairs;
@@ -39,30 +39,19 @@ long	ps_disorder(int *values, int size)
 	return (mistakes * 10000 / total_pairs);
 }
 
-long	ps_get_disorder(char **av)
+long	get_disorder(char **av, int pos)
 {
-	char	**nums;
 	int		*values;
 	int		size;
 	long	disorder;
 
-	nums = ps_get_numbers(ps_parse_flags(av), av);
-	if (!nums)
-		return (0);
-	size = 0;
-	while (nums[size])
-		size++;
-	values = malloc(sizeof(int) * size);
+	values = malloc(sizeof(int) * pos);
 	if (!values)
-	{
-		ps_free_tab(nums);
 		return (0);
-	}
 	size = -1;
-	while (nums[++size])
-		values[size] = ps_atoi(nums[size]);
-	disorder = ps_disorder(values, size);
+	while (av[++size + pos])
+		values[size] = ps_atoi(av[size + pos]);
+	disorder = calcul_disorder(values, size);
 	free(values);
-	ps_free_tab(nums);
 	return (disorder);
 }

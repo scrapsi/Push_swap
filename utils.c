@@ -1,16 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils_str.c                                        :+:      :+:    :+:   */
+/*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 12:59:11 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/10 15:35:59 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:28:45 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+int	ps_isdigit(int c)
+{
+	if (c >= '0' && c <= '9')
+		return (1);
+	return (0);
+}
 
 long	ps_atoi(const char *str)
 {
@@ -45,7 +52,31 @@ int	ps_strcmp(const char *s1, const char *s2)
 	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
 }
 
-int	ps_isdigit(int c)
+int	ps_strlen(const char *s)
 {
-	return (c >= '0' && c <= '9');
+	int	len;
+
+	len = 0;
+	if (!s)
+		return (0);
+	while (s[len])
+		len++;
+	return (len);
+}
+
+void	*ps_memset(void *s, int c, size_t n)
+{
+	unsigned char	*ptr;
+	unsigned char	value;
+	size_t			i;
+
+	ptr = (unsigned char *)s;
+	value = (unsigned char)c;
+	i = 0;
+	while (i < n)
+	{
+		ptr[i] = value;
+		i++;
+	}
+	return (s);
 }

@@ -6,13 +6,13 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:07:28 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/09 09:09:26 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:16:45 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	ps_is_number(char *str)
+static int	is_number(char *str)
 {
 	int	i;
 
@@ -30,16 +30,16 @@ static int	ps_is_number(char *str)
 	return (1);
 }
 
-static int	ps_is_invalid(char *str)
+static int	is_invalid(char *str)
 {
-	if (!ps_is_number(str))
+	if (!is_number(str))
 		return (1);
 	if (ps_atoi(str) == 2147483648)
 		return (1);
 	return (0);
 }
 
-int	ps_check_numbers(char **nums)
+int	check_numbers(char **nums)
 {
 	int	i;
 	int	j;
@@ -47,7 +47,7 @@ int	ps_check_numbers(char **nums)
 	i = 0;
 	while (nums[i])
 	{
-		if (ps_is_invalid(nums[i]))
+		if (is_invalid(nums[i]))
 			return (1);
 		j = i + 1;
 		while (nums[j])

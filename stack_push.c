@@ -6,14 +6,13 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:07:05 by abeaudoi          #+#    #+#             */
-/*   Updated: 2026/12/10 13:36:24 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:27:44 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ps_printf.h"
 #include "push_swap.h"
 
-static void	ps_push(t_stack *dst, t_stack *src)
+static void	push(t_stack *dst, t_stack *src)
 {
 	int	i;
 
@@ -38,9 +37,10 @@ int	pa(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
 	if (!stack_a || !stack_b || !count || stack_b->size == 0)
 		return (1);
-	ps_push(stack_a, stack_b);
+	push(stack_a, stack_b);
 	count->pa++;
-	ps_printf("pa\n");
+	if (ps_putstr_fd("pa\n", 2) == -1)
+		return (-1);
 	return (0);
 }
 
@@ -48,8 +48,9 @@ int	pb(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
 	if (!stack_a || !stack_b || !count || stack_a->size == 0)
 		return (1);
-	ps_push(stack_b, stack_a);
+	push(stack_b, stack_a);
 	count->pb++;
-	ps_printf("pb\n");
+	if (ps_putstr_fd("pb\n", 2) == -1)
+		return (-1);
 	return (0);
 }

@@ -6,7 +6,7 @@
 #    By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/13 14:42:30 by baantoin          #+#    #+#              #
-#    Updated: 2026/12/10 14:29:52 by baantoin         ###   ########.fr        #
+#    Updated: 2026/12/10 17:15:19 by baantoin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -34,7 +34,6 @@ SRC = push_swap.c \
 	utils_program.c \
 	utils_split.c \
 	utils_str.c \
-	ps_printf.c \
 	ps_parse.c \
 	ps_conversion.c \
 	ps_valid_conversion.c \

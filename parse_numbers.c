@@ -6,13 +6,13 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 16:07:14 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/09 20:07:21 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:07:33 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ps_count_numbers(int pos, char **av)
+int	count_numbers(int pos, char **av)
 {
 	int	total;
 	int	words;
@@ -29,7 +29,7 @@ int	ps_count_numbers(int pos, char **av)
 	return (total);
 }
 
-static int	ps_add_words(char **nums, int *count, char *arg)
+static int	add_words(char **nums, int *count, char *arg)
 {
 	char	**words;
 	int		i;
@@ -49,13 +49,13 @@ static int	ps_add_words(char **nums, int *count, char *arg)
 	return (1);
 }
 
-char	**ps_get_numbers(int pos, char **av)
+char	**get_numbers(int pos, char **av)
 {
 	char	**nums;
 	int		total;
 	int		count;
 
-	total = ps_count_numbers(pos, av);
+	total = count_numbers(pos, av);
 	if (total <= 0)
 		return (NULL);
 	nums = malloc(sizeof(char *) * (total + 1));
@@ -65,9 +65,9 @@ char	**ps_get_numbers(int pos, char **av)
 	count = 0;
 	while (av[pos])
 	{
-		if (!ps_add_words(nums, &count, av[pos]))
+		if (!add_words(nums, &count, av[pos]))
 		{
-			ps_free_tab(nums);
+			free_tab(nums);
 			return (NULL);
 		}
 		pos++;

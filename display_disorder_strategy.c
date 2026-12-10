@@ -6,13 +6,13 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:11:55 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/10 15:48:05 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:07:05 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ps_display_disorder(long disorder)
+int	display_disorder(long disorder)
 {
 	if (ps_putstr_fd("[bench] disorder:  ", 2) == -1 || ps_putnbr_fd(disorder
 			/ 100, 2) == -1 || ps_putchar_fd('.', 2) == -1)
@@ -24,7 +24,7 @@ int	ps_display_disorder(long disorder)
 	return (0);
 }
 
-int	ps_display_strategy(int strategy)
+int	display_strategy(int strategy)
 {
 	if (ps_putstr_fd("[bench] strategy:  ", 2) == -1)
 		return (-1);

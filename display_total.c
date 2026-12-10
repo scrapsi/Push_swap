@@ -6,13 +6,13 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 15:37:55 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/10 15:48:09 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:07:13 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ps_display_total(t_count *count)
+int	display_total(t_count *count)
 {
 	int	total;
 

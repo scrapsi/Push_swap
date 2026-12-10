@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:03:43 by abeaudoi          #+#    #+#             */
-/*   Updated: 2026/12/10 13:24:34 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 16:39:47 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ t_stack	*init_stack_b(int size)
 	return (stack_b);
 }
 
-void	ps_free_stack(t_stack *stack)
+void	free_stack(t_stack *stack)
 {
 	if (!stack)
 		return ;
