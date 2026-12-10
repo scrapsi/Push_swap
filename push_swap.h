@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:14:09 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/10 12:55:19 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 13:34:25 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,21 @@ typedef struct s_stack
 	int	*data;
 	int	size;
 }		t_stack;
+
+typedef struct s_ops_count
+{
+	int	sa;
+	int	sb;
+	int	ss;
+	int	pa;
+	int	pb;
+	int	ra;
+	int	rb;
+	int	rr;
+	int	rra;
+	int	rrb;
+	int	rrr;
+}		t_count;
 
 int		ps_parse_flags(char **av);
 int		ps_has_bench(char **av);
@@ -59,8 +74,6 @@ int		sa(t_stack *stack_a);
 int		sb(t_stack *stack_b);
 int		ss(t_stack *stack_a, t_stack *stack_b);
 
-int		bubble_sort(t_stack *stack_a, t_stack *stack_b, int size);
-
-int		find_smalled(t_stack *stack_a);
+int		sort_simple(t_stack *stack_a, t_stack *stack_b, int size);
 
 #endif

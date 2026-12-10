@@ -6,13 +6,13 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:48:32 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/10 13:21:39 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 13:32:17 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	find_smalled(t_stack *stack_a)
+static int	find_smallest(t_stack *stack_a)
 {
 	int	i;
 	int	little;
@@ -42,7 +42,7 @@ int	sort_simple(t_stack *stack_a, t_stack *stack_b, int size)
 	j = 0;
 	while (j < size)
 	{
-		little_pos = find_smalled(stack_a);
+		little_pos = find_smallest(stack_a);
 		while (little_pos < stack_a->size)
 		{
 			rra(stack_a);
@@ -50,6 +50,12 @@ int	sort_simple(t_stack *stack_a, t_stack *stack_b, int size)
 		}
 		pb(stack_a, stack_b);
 		j++;
+	}
+	i = 0;
+	while (i < size)
+	{
+		pa(stack_a, stack_b);
+		i++;
 	}
 	return (0);
 }

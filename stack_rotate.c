@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:14:02 by abeaudoi          #+#    #+#             */
-/*   Updated: 2026/12/10 13:22:34 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 13:36:43 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,31 +31,36 @@ static int	ps_rotate(t_stack *stack)
 	return (0);
 }
 
-int	ra(t_stack *stack_a)
+int	ra(t_stack *stack_a, t_count *count)
 {
-	if (ps_rotate(stack_a))
+	if (!count || ps_rotate(stack_a))
 		return (1);
+	count->ra++;
 	ps_printf("ra\n");
 	return (0);
 }
 
-int	rb(t_stack *stack_b)
+int	rb(t_stack *stack_b, t_count *count)
 {
-	if (ps_rotate(stack_b))
+	if (!count || ps_rotate(stack_b))
 		return (1);
+	count->rb++;
 	ps_printf("rb\n");
 	return (0);
 }
 
-int	rr(t_stack *stack_a, t_stack *stack_b)
+int	rr(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
 	int	failed_a;
 	int	failed_b;
 
+	if (!count)
+		return (1);
 	failed_a = ps_rotate(stack_a);
 	failed_b = ps_rotate(stack_b);
 	if (failed_a && failed_b)
 		return (1);
+	count->rr++;
 	ps_printf("rr\n");
 	return (0);
 }

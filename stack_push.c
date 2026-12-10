@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:07:05 by abeaudoi          #+#    #+#             */
-/*   Updated: 2026/12/10 10:02:37 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 13:36:24 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,20 +34,22 @@ static void	ps_push(t_stack *dst, t_stack *src)
 	src->size--;
 }
 
-int	pa(t_stack *stack_a, t_stack *stack_b)
+int	pa(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
-	if (!stack_a || !stack_b || stack_b->size == 0)
+	if (!stack_a || !stack_b || !count || stack_b->size == 0)
 		return (1);
 	ps_push(stack_a, stack_b);
+	count->pa++;
 	ps_printf("pa\n");
 	return (0);
 }
 
-int	pb(t_stack *stack_a, t_stack *stack_b)
+int	pb(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
-	if (!stack_a || !stack_b || stack_a->size == 0)
+	if (!stack_a || !stack_b || !count || stack_a->size == 0)
 		return (1);
 	ps_push(stack_b, stack_a);
+	count->pb++;
 	ps_printf("pb\n");
 	return (0);
 }

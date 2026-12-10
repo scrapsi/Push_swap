@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 09:05:16 by abeaudoi          #+#    #+#             */
-/*   Updated: 2026/12/10 13:23:11 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 13:41:37 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,31 +25,36 @@ static int	ps_swap(t_stack *stack)
 	return (0);
 }
 
-int	sa(t_stack *stack_a)
+int	sa(t_stack *stack_a, t_count *count)
 {
-	if (ps_swap(stack_a))
+	if (!count || ps_swap(stack_a))
 		return (1);
+	count->sa++;
 	ps_printf("sa\n");
 	return (0);
 }
 
-int	sb(t_stack *stack_b)
+int	sb(t_stack *stack_b, t_count *count)
 {
-	if (ps_swap(stack_b))
+	if (!count || ps_swap(stack_b))
 		return (1);
+	count->sb++;
 	ps_printf("sb\n");
 	return (0);
 }
 
-int	ss(t_stack *stack_a, t_stack *stack_b)
+int	ss(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
 	int	failed_a;
 	int	failed_b;
 
+	if (!count)
+		return (1);
 	failed_a = ps_swap(stack_a);
 	failed_b = ps_swap(stack_b);
 	if (failed_a && failed_b)
 		return (1);
+	count->ss++;
 	ps_printf("ss\n");
 	return (0);
 }

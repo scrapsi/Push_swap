@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:17:53 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/10 13:24:49 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 13:25:58 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,6 @@ int	main(int ac, char **av)
 	stack_a = init_stack_a(ps_count_numbers(pos, av), nums);
 	stack_b = init_stack_b(ps_count_numbers(pos, av));
 	printf("\nsize : %d\n", ps_count_numbers(pos, av));
-	bubble_sort(stack_a, stack_b, ps_count_numbers(pos, av));
+	sort_simple(stack_a, stack_b, ps_count_numbers(pos, av));
 	return (0);
 }
