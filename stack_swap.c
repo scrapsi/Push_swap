@@ -29,7 +29,7 @@ int	sa(t_stack *stack_a, t_count *count)
 	if (!count || swap(stack_a))
 		return (1);
 	count->sa++;
-	if (ps_putstr_fd("sa\n", 2) == -1)
+	if (ps_putstr_fd("sa\n", 1) == -1)
 		return (-1);
 	return (0);
 }
@@ -39,7 +39,7 @@ int	sb(t_stack *stack_b, t_count *count)
 	if (!count || swap(stack_b))
 		return (1);
 	count->sb++;
-	if (ps_putstr_fd("sb\n", 2) == -1)
+	if (ps_putstr_fd("sb\n", 1) == -1)
 		return (-1);
 	return (0);
 }
@@ -56,7 +56,7 @@ int	ss(t_stack *stack_a, t_stack *stack_b, t_count *count)
 	if (failed_a && failed_b)
 		return (1);
 	count->ss++;
-	if (ps_putstr_fd("ss\n", 2) == -1)
+	if (ps_putstr_fd("ss\n", 1) == -1)
 		return (-1);
 	return (0);
 }

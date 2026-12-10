@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 16:05:35 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/10 17:06:55 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 20:28:18 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,21 +37,4 @@ long	calcul_disorder(int *values, int size)
 		i++;
 	}
 	return (mistakes * 10000 / total_pairs);
-}
-
-long	get_disorder(char **av, int pos)
-{
-	int		*values;
-	int		size;
-	long	disorder;
-
-	values = malloc(sizeof(int) * pos);
-	if (!values)
-		return (0);
-	size = -1;
-	while (av[++size + pos])
-		values[size] = ps_atoi(av[size + pos]);
-	disorder = calcul_disorder(values, size);
-	free(values);
-	return (disorder);
 }

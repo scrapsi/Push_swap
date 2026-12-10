@@ -35,7 +35,7 @@ int	ra(t_stack *stack_a, t_count *count)
 	if (!count || rotate(stack_a))
 		return (1);
 	count->ra++;
-	if (ps_putstr_fd("ra\n", 2) == -1)
+	if (ps_putstr_fd("ra\n", 1) == -1)
 		return (-1);
 	return (0);
 }
@@ -45,7 +45,7 @@ int	rb(t_stack *stack_b, t_count *count)
 	if (!count || rotate(stack_b))
 		return (1);
 	count->rb++;
-	if (ps_putstr_fd("rb\n", 2) == -1)
+	if (ps_putstr_fd("rb\n", 1) == -1)
 		return (-1);
 	return (0);
 }
@@ -62,7 +62,7 @@ int	rr(t_stack *stack_a, t_stack *stack_b, t_count *count)
 	if (failed_a && failed_b)
 		return (1);
 	count->rr++;
-	if (ps_putstr_fd("rr\n", 2) == -1)
+	if (ps_putstr_fd("rr\n", 1) == -1)
 		return (-1);
 	return (0);
 }

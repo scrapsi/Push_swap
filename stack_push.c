@@ -39,7 +39,7 @@ int	pa(t_stack *stack_a, t_stack *stack_b, t_count *count)
 		return (1);
 	push(stack_a, stack_b);
 	count->pa++;
-	if (ps_putstr_fd("pa\n", 2) == -1)
+	if (ps_putstr_fd("pa\n", 1) == -1)
 		return (-1);
 	return (0);
 }
@@ -50,7 +50,7 @@ int	pb(t_stack *stack_a, t_stack *stack_b, t_count *count)
 		return (1);
 	push(stack_b, stack_a);
 	count->pb++;
-	if (ps_putstr_fd("pb\n", 2) == -1)
+	if (ps_putstr_fd("pb\n", 1) == -1)
 		return (-1);
 	return (0);
 }

@@ -6,53 +6,56 @@
 #    By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/13 14:42:30 by baantoin          #+#    #+#              #
-#    Updated: 2026/12/10 17:15:19 by baantoin         ###   ########.fr        #
+#    Updated: 2026/12/10 20:15:13 by baantoin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = push_swap
+NAME		= push_swap
 
-CC = cc
+CC			= cc
+CFLAGS		= -Wall -Wextra -Werror
 
-CFLAGS = -Wall -Wextra -Werror
+HEADERS		= push_swap.h
 
-SRC = push_swap.c \
-	parse_flags.c \
-	parse_numbers.c \
-	parse_validate.c \
-	disorder.c \
-	stack_init.c \
-	stack_push.c \
-	stack_reverse.c \
-	stack_rotate.c \
-	stack_swap.c \
-	sort_simple.c \
-	sort_medium.c \
-	sort_complex.c \
-	utils_display.c \
-	utils_print.c \
-	utils_program.c \
-	utils_split.c \
-	utils_str.c \
-	ps_parse.c \
-	ps_conversion.c \
-	ps_valid_conversion.c \
-	ps_putchar.c \
-	ps_putstr.c \
-	ps_putnbr.c \
-	ps_putptr.c \
-	ps_strlen.c
+SRC_MAIN	= push_swap.c
 
-OBJS = $(SRC:.c=.o)
+SRC_PARSE	= parse_flags.c \
+			  parse_numbers.c \
+			  parse_validate.c
+
+SRC_STACK	= stack_init.c \
+			  stack_push.c \
+			  stack_swap.c \
+			  stack_rotate.c \
+			  stack_reverse.c
+
+SRC_SORT	= disorder.c \
+			  adaptative_sort.c \
+			  sort_simple.c \
+			  sort_medium.c \
+			  sort_complex.c
+
+SRC_BENCH	= display_bench.c \
+			  display_disorder_strategy.c \
+			  display_total.c \
+			  display_method.c
+
+SRC_UTILS	= utils.c \
+			  utils_print.c \
+			  utils_program.c \
+			  utils_split.c
+
+SRC			= $(SRC_MAIN) $(SRC_PARSE) $(SRC_STACK) $(SRC_SORT) \
+			  $(SRC_BENCH) $(SRC_UTILS)
+
+OBJS		= $(SRC:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
-HEADERS = push_swap.h ps_printf.h
-
-%.o: %.c $(HEADERS)
+%.o: %.c $(HEADERS) Makefile
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:

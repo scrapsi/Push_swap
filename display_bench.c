@@ -12,9 +12,9 @@
 
 #include "push_swap.h"
 
-void	display_bench(t_count *count, char **av, int pos)
+void	display_bench(t_count *count, char **av, long disorder)
 {
-	display_disorder(get_disorder(av, pos));
+	display_disorder(disorder);
 	display_strategy(get_strategy(av));
 	display_total(count);
 	display_all_methods(count);

@@ -20,6 +20,7 @@ static int	find_smallest(t_stack *stack_a)
 
 	i = 0;
 	little = stack_a->data[i];
+	little_pos = 0;
 	while (i < stack_a->size)
 	{
 		if (stack_a->data[i] < little)
