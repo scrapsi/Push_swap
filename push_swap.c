@@ -12,6 +12,20 @@
 
 #include "push_swap.h"
 
+static int	init_stacks(t_stack **stack_a, t_stack **stack_b, char **av)
+{
+	*stack_a = build_stack_a(av);
+	if (!*stack_a)
+		return (1);
+	*stack_b = init_stack_b((*stack_a)->size);
+	if (!*stack_b)
+	{
+		free_stack(*stack_a);
+		return (1);
+	}
+	return (0);
+}
+
 int	push_swap(int ac, char **av)
 {
 	int		flag;
@@ -22,17 +36,17 @@ int	push_swap(int ac, char **av)
 
 	if (validate_input(ac, av) == 1)
 		return (error());
+	if (init_stacks(&stack_a, &stack_b, av) == 1)
+		return (error());
 	ps_memset(&count, 0, sizeof(count));
-	stack_a = build_stack_a(av);
-	stack_b = init_stack_b(stack_a->size);
 	disorder = calcul_disorder(stack_a->data, stack_a->size);
 	flag = adaptative_sort(disorder / 100);
 	if (flag == 3 || get_strategy(av) == 3)
 		sort_simple(stack_a, stack_b, &count, stack_a->size);
-	//else if (flag == 4 || get_strategy(av) == 4)
-	//	sort_medium(stack_a, stack_b, &count, stack_a->size);
-	//else if (flag == 5 || get_strategy(av) == 5)
-	//	sort_complex(stack_a, stack_b, &count, stack_a->size);
+	else if (flag == 4 || get_strategy(av) == 4)
+		sort_medium(stack_a, stack_b, &count, stack_a->size);
+	else if (flag == 5 || get_strategy(av) == 5)
+		sort_complex(stack_a, stack_b, &count, stack_a->size);
 	else if (flag == 1 || get_strategy(av) == 1)
 		return (free_stacks(stack_a, stack_b, 1));
 	if (has_bench(av) == 0)
@@ -42,6 +56,7 @@ int	push_swap(int ac, char **av)
 
 int	main(int ac, char **av)
 {
-	push_swap(ac, av);
-	return (0);
+	if (ac < 2)
+		return (0);
+	return (push_swap(ac, av));
 }

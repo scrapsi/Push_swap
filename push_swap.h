@@ -41,7 +41,6 @@ int			push_swap(int ac, char **av);
 int			parse_flags(char **av);
 int			has_bench(char **av);
 int			get_strategy(char **av);
-int			strategy_id(char *arg);
 
 int			count_numbers(int pos, char **av);
 char		**get_numbers(int pos, char **av);
@@ -80,9 +79,6 @@ int			sort_medium(t_stack *stack_a, t_stack *stack_b, t_count *count,
 int			sort_complex(t_stack *stack_a, t_stack *stack_b, t_count *count,
 				int size);
 
-int			display_disorder(long disorder);
-int			display_strategy(int strategy, long disorder);
-int			display_total(t_count *count);
 void		display_bench(t_count *count, char **av, long disorder);
 
 int			display_all_methods(t_count *count);

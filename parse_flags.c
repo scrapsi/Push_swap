@@ -19,7 +19,7 @@ static int	is_flag(char *arg)
 	return (0);
 }
 
-int	strategy_id(char *arg)
+static int	strategy_id(char *arg)
 {
 	char	*strategies[4];
 	int		i;

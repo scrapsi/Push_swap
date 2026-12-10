@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-int	display_disorder(long disorder)
+static int	display_disorder(long disorder)
 {
 	if (ps_putstr_fd("[bench] disorder: ", 2) == -1 || ps_putnbr_fd(disorder
 			/ 100, 2) == -1 || ps_putchar_fd('.', 2) == -1)
@@ -33,7 +33,7 @@ static char	*complexity_class(int strategy)
 	return ("O(n log n)");
 }
 
-int	display_strategy(int strategy, long disorder)
+static int	display_strategy(int strategy, long disorder)
 {
 	char	*name;
 
@@ -57,7 +57,7 @@ int	display_strategy(int strategy, long disorder)
 	return (0);
 }
 
-int	display_total(t_count *count)
+static int	display_total(t_count *count)
 {
 	long	total;
 
