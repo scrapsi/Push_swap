@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:14:09 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/10 20:25:57 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/11 09:57:15 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ typedef struct s_stack
 	int		size;
 }			t_stack;
 
-typedef struct s_ops_count
+typedef struct s_operation
 {
 	long	sa;
 	long	sb;

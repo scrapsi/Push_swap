@@ -6,7 +6,7 @@
 #    By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/13 14:42:30 by baantoin          #+#    #+#              #
-#    Updated: 2026/12/11 09:51:03 by baantoin         ###   ########.fr        #
+#    Updated: 2026/12/11 10:01:21 by baantoin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -25,15 +25,13 @@ SRC_PARSE	= parse_flags.c \
 
 SRC_STACK	= stack_manage.c
 
-SRC_OPS		= op_swap.c \
-			  op_push.c \
-			  op_rotate.c \
-			  op_reverse_rotate.c
+SRC_OPS		= operation_swap.c \
+			  operation_push.c \
+			  operation_rotate.c \
+			  operation_reverse_rotate.c
 
 SRC_SORT	= sort_adaptive.c \
-			  sort_simple.c \
-			  sort_medium.c \
-			  sort_complex.c
+			  sort_simple.c
 
 SRC_BENCH	= bench_display.c \
 			  bench_operation.c
