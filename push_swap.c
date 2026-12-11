@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:17:53 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/10 20:41:11 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/11 09:53:57 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,12 +43,10 @@ int	push_swap(int ac, char **av)
 	flag = adaptative_sort(disorder / 100);
 	if (flag == 3 || get_strategy(av) == 3)
 		sort_simple(stack_a, stack_b, &count, stack_a->size);
-	else if (flag == 4 || get_strategy(av) == 4)
-		sort_medium(stack_a, stack_b, &count, stack_a->size);
-	else if (flag == 5 || get_strategy(av) == 5)
-		sort_complex(stack_a, stack_b, &count, stack_a->size);
-	else if (flag == 1 || get_strategy(av) == 1)
-		return (free_stacks(stack_a, stack_b, 1));
+	//else if (flag == 4 || get_strategy(av) == 4)
+	//	sort_medium(stack_a, stack_b, &count, stack_a->size);
+	//else if (flag == 5 || get_strategy(av) == 5)
+	//	sort_complex(stack_a, stack_b, &count, stack_a->size);
 	if (has_bench(av) == 0)
 		display_bench(&count, av, disorder);
 	return (free_stacks(stack_a, stack_b, 0));

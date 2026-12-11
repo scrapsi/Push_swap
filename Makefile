@@ -6,7 +6,7 @@
 #    By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/13 14:42:30 by baantoin          #+#    #+#              #
-#    Updated: 2026/12/10 20:15:13 by baantoin         ###   ########.fr        #
+#    Updated: 2026/12/11 09:51:03 by baantoin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -35,8 +35,8 @@ SRC_SORT	= sort_adaptive.c \
 			  sort_medium.c \
 			  sort_complex.c
 
-SRC_BENCH	= bench_report.c \
-			  bench_ops.c
+SRC_BENCH	= bench_display.c \
+			  bench_operation.c
 
 SRC_UTILS	= utils_libft.c \
 			  utils_print.c \

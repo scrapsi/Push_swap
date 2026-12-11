@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   bench_report.c                                     :+:      :+:    :+:   */
+/*   bench_display.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:31:13 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/10 17:28:00 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/11 09:55:21 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static int	display_disorder(long disorder)
 	return (0);
 }
 
-static char	*complexity_class(int strategy)
+static char	*complexity(int strategy)
 {
 	if (strategy == 3)
 		return ("O(n²)");
@@ -51,7 +51,7 @@ static int	display_strategy(int strategy, long disorder)
 	if (ps_putstr_fd("[bench] strategy: ", 2) == -1
 		|| ps_putstr_fd(name, 2) == -1
 		|| ps_putstr_fd(" / ", 2) == -1
-		|| ps_putstr_fd(complexity_class(strategy), 2) == -1
+		|| ps_putstr_fd(complexity(strategy), 2) == -1
 		|| ps_putstr_fd("\n", 2) == -1)
 		return (-1);
 	return (0);
