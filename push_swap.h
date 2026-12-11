@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:14:09 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/11 10:02:00 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/11 10:18:34 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,7 @@ int			rrb(t_stack *stack_b, t_count *count);
 int			rrr(t_stack *stack_a, t_stack *stack_b, t_count *count);
 
 long		calcul_disorder(int *values, int size);
+int			calcul_sqrt(int nb);
 int			adaptative_sort(int disorder);
 
 int			sort_simple(t_stack *stack_a, t_stack *stack_b, t_count *count,
