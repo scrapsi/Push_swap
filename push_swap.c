@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:17:53 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/11 10:19:44 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:13:02 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ int	push_swap(int ac, char **av)
 	ps_memset(&count, 0, sizeof(count));
 	disorder = calcul_disorder(stack_a->data, stack_a->size);
 	flag = adaptative_sort(disorder / 100);
+	get_packets(stack_a, stack_b, stack_a->size);
 	if (flag == 3 || get_strategy(av) == 3)
 		sort_simple(stack_a, stack_b, &count, stack_a->size);
 	// else if (flag == 4 || get_strategy(av) == 4)

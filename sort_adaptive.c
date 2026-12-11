@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 16:05:35 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/11 10:17:28 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/11 14:07:56 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,15 +43,12 @@ int	calcul_sqrt(int nb)
 {
 	int	sqrt;
 
-	sqrt = 1;
+	sqrt = 0;
 	if (nb <= 0)
 		return (0);
-	while ((sqrt * sqrt) < nb)
+	while ((sqrt + 1) * (sqrt + 1) <= nb)
 		sqrt++;
-	if (sqrt * sqrt == nb)
-		return (sqrt);
-	else
-		return (0);
+	return (sqrt);
 }
 
 int	adaptative_sort(int disorder)
