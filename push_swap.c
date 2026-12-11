@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:17:53 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/11 09:53:57 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/11 10:03:57 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,7 @@ int	push_swap(int ac, char **av)
 	//	sort_medium(stack_a, stack_b, &count, stack_a->size);
 	//else if (flag == 5 || get_strategy(av) == 5)
 	//	sort_complex(stack_a, stack_b, &count, stack_a->size);
+	
 	if (has_bench(av) == 0)
 		display_bench(&count, av, disorder);
 	return (free_stacks(stack_a, stack_b, 0));
