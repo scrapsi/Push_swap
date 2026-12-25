@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:48:37 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/25 23:56:19 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/26 00:17:49 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ static int	get_rank(t_stack *stack_a, t_stack *stack_b)
 	int	i;
 
 	rank = 0;
-	i = 0;
+	i = 1;
 	while (i < stack_a->size)
 	{
 		if (stack_a->data[i] < stack_a->data[0])
