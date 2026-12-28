@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:48:35 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/23 20:57:23 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/28 13:23:29 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,8 +75,9 @@ int	get_bucket_count(int size)
 	return (bucket_count);
 }
 
-int	sort_medium(t_stack *stack_a, t_stack *stack_b, t_count *count, int size)
+void	sort_medium(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
+	int	size;
 	int i;
 	int j;
 	int k;
@@ -84,6 +85,7 @@ int	sort_medium(t_stack *stack_a, t_stack *stack_b, t_count *count, int size)
 	int bucket_count;
 	int bucket_size;
 
+	size = stack_a->size;
 	bucket_count = get_bucket_count(size);
 	bucket_size = get_bucket_size(bucket_count, size);
 	printf("bucket_count: %d\n", bucket_count);
@@ -118,7 +120,7 @@ int	sort_medium(t_stack *stack_a, t_stack *stack_b, t_count *count, int size)
 		k = 0;
 		while (k < stack_b->size)
 		{
-			sort_to_stack(stack_b, stack_a, count, stack_b->size);
+			push_smallest_first(stack_b, stack_a, count);
 			k++;
 		}
         printf("stack 3\n");

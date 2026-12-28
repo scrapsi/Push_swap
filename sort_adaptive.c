@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 16:05:35 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/11 14:07:56 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/28 13:23:41 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,25 +39,11 @@ long	calcul_disorder(int *values, int size)
 	return (mistakes * 10000 / total_pairs);
 }
 
-int	calcul_sqrt(int nb)
-{
-	int	sqrt;
-
-	sqrt = 0;
-	if (nb <= 0)
-		return (0);
-	while ((sqrt + 1) * (sqrt + 1) <= nb)
-		sqrt++;
-	return (sqrt);
-}
-
-int	adaptative_sort(int disorder)
+int	choose_strategy(int disorder)
 {
 	if (disorder < 20)
-		return (3);
-	else if (disorder >= 20 && disorder < 50)
-		return (4);
-	else if (disorder >= 50)
-		return (5);
-	return (1);
+		return (SIMPLE);
+	if (disorder < 50)
+		return (MEDIUM);
+	return (COMPLEX);
 }

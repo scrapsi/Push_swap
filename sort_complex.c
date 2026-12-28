@@ -6,14 +6,13 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:48:37 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/26 00:36:32 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/27 22:34:45 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 
-static int	bits_max(int biggest)
+static int	count_bits(int biggest)
 {
 	int	i;
 
@@ -23,36 +22,15 @@ static int	bits_max(int biggest)
 	return (i);
 }
 
-static int	get_rank(t_stack *stack_a, t_stack *stack_b)
+void	sort_complex(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
-	int	rank;
+	int	size;
+	int	bits_num;
 	int	i;
+	int	j;
 
-	rank = 0;
-	i = 1;
-	while (i < stack_a->size)
-	{
-		if (stack_a->data[i] < stack_a->data[0])
-			rank++;
-		i++;
-	}
-	i = 0;
-	while (i < stack_b->size)
-	{
-		if (stack_b->data[i] < stack_a->data[0])
-			rank++;
-		i++;
-	}
-	return (rank);
-}
-
-int	sort_complex(t_stack *stack_a, t_stack *stack_b, t_count *count, int size)
-{
-	int bits_num;
-	int i;
-	int j;
-
-	bits_num = bits_max(size - 1);
+	size = stack_a->size;
+	bits_num = count_bits(size - 1);
 	i = 0;
 	while (i < bits_num)
 	{

@@ -6,7 +6,7 @@
 #    By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/13 14:42:30 by baantoin          #+#    #+#              #
-#    Updated: 2026/12/11 10:01:36 by baantoin         ###   ########.fr        #
+#    Updated: 2026/12/27 22:34:43 by baantoin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -31,7 +31,10 @@ SRC_OPS		= operation_swap.c \
 			  operation_reverse_rotate.c
 
 SRC_SORT	= sort_adaptive.c \
-			  sort_simple.c
+			  sort_small.c \
+			  sort_simple.c \
+			  sort_medium.c \
+			  sort_complex.c
 
 SRC_BENCH	= bench_display.c \
 			  bench_operation.c
@@ -39,7 +42,8 @@ SRC_BENCH	= bench_display.c \
 SRC_UTILS	= utils_libft.c \
 			  utils_print.c \
 			  utils_error.c \
-			  utils_split.c
+			  utils_split.c \
+			  utils_sort.c
 
 SRC			= $(SRC_MAIN) $(SRC_PARSE) $(SRC_STACK) $(SRC_OPS) \
 			  $(SRC_SORT) $(SRC_BENCH) $(SRC_UTILS)

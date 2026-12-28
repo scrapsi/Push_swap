@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:14:09 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/23 20:34:22 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/28 13:23:41 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,19 @@
 
 # include <stdlib.h>
 
+# define NO_STRATEGY 1
+# define ADAPTIVE 2
+# define SIMPLE 3
+# define MEDIUM 4
+# define COMPLEX 5
+
 typedef struct s_stack
 {
 	int		*data;
 	int		size;
 }			t_stack;
 
-typedef struct s_operation
+typedef struct s_count
 {
 	long	sa;
 	long	sb;
@@ -34,6 +40,7 @@ typedef struct s_operation
 	long	rra;
 	long	rrb;
 	long	rrr;
+	int		write_error;
 }			t_count;
 
 int			push_swap(int ac, char **av);
@@ -45,10 +52,8 @@ int			get_strategy(char **av);
 int			count_numbers(int pos, char **av);
 char		**get_numbers(int pos, char **av);
 
-int			check_numbers(char **nums);
 int			validate_input(int ac, char **av);
 
-t_stack		*init_stack_a(int size, char **nums);
 t_stack		*init_stack_b(int size);
 void		free_stack(t_stack *stack);
 t_stack		*build_stack_a(char **av);
@@ -70,15 +75,18 @@ int			rrb(t_stack *stack_b, t_count *count);
 int			rrr(t_stack *stack_a, t_stack *stack_b, t_count *count);
 
 long		calcul_disorder(int *values, int size);
-int			calcul_sqrt(int nb);
-int			adaptative_sort(int disorder);
+int			choose_strategy(int disorder);
 
-int			sort_simple(t_stack *stack_a, t_stack *stack_b, t_count *count,
-				int size);
-int			sort_medium(t_stack *stack_a, t_stack *stack_b, t_count *count,
-				int size);
-int			sort_complex(t_stack *stack_a, t_stack *stack_b, t_count *count,
-				int size);
+int			is_sorted(t_stack *stack);
+int			get_rank(t_stack *stack_a, t_stack *stack_b);
+int			calcul_sqrt(int nb);
+
+void		sort_small(t_stack *stack_a, t_count *count);
+void		push_smallest_first(t_stack *stack_a, t_stack *stack_b,
+				t_count *count);
+void		sort_simple(t_stack *stack_a, t_stack *stack_b, t_count *count);
+void		sort_medium(t_stack *stack_a, t_stack *stack_b, t_count *count);
+void		sort_complex(t_stack *stack_a, t_stack *stack_b, t_count *count);
 
 void		display_bench(t_count *count, char **av, long disorder);
 
@@ -99,10 +107,5 @@ void		free_tab(char **tab);
 
 int			ps_count_words(const char *str, char c);
 char		**ps_split(char const *str, char c);
-
-void		sort_to_stack(t_stack *stack_a, t_stack *stack_b, t_count *count,
-				int size);
-
-// char		**get_packets(t_stack *stack_a, t_stack *stack_b, int size);
 
 #endif

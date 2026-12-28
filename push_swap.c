@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:17:53 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/23 20:37:00 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/28 13:23:42 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,23 @@ static int	init_stacks(t_stack **stack_a, t_stack **stack_b, char **av)
 	return (0);
 }
 
+static void	run_sort(t_stack *stack_a, t_stack *stack_b, t_count *count,
+		int strategy)
+{
+	if (stack_a->size <= 3)
+		sort_small(stack_a, count);
+	else if (strategy == SIMPLE)
+		sort_simple(stack_a, stack_b, count);
+	else if (strategy == MEDIUM)
+		sort_medium(stack_a, stack_b, count);
+	else if (strategy == COMPLEX)
+		sort_complex(stack_a, stack_b, count);
+}
+
+/* Check input, fill A, measure disorder, choose, sort, bench, free */
 int	push_swap(int ac, char **av)
 {
-	int		flag;
+	int		strategy;
 	long	disorder;
 	t_stack	*stack_a;
 	t_stack	*stack_b;
@@ -40,16 +54,14 @@ int	push_swap(int ac, char **av)
 		return (error());
 	ps_memset(&count, 0, sizeof(count));
 	disorder = calcul_disorder(stack_a->data, stack_a->size);
-	flag = adaptative_sort(disorder / 100);
-	if (flag == 3 || get_strategy(av) == 3)
-		sort_simple(stack_a, stack_b, &count, stack_a->size);
-	else if (flag == 4 || get_strategy(av) == 4)
-		sort_medium(stack_a, stack_b, &count, stack_a->size);
-	else if (flag == 5 || get_strategy(av) == 5)
-		sort_complex(stack_a, stack_b, &count, stack_a->size);
-	if (has_bench(av) == 0)
+	strategy = get_strategy(av);
+	if (strategy == ADAPTIVE)
+		strategy = choose_strategy(disorder / 100);
+	if (!is_sorted(stack_a))
+		run_sort(stack_a, stack_b, &count, strategy);
+	if (has_bench(av))
 		display_bench(&count, av, disorder);
-	return (free_stacks(stack_a, stack_b, 0));
+	return (free_stacks(stack_a, stack_b, count.write_error));
 }
 
 int	main(int ac, char **av)

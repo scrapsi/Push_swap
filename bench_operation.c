@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 14:30:07 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/21 16:08:56 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/27 22:34:44 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,8 @@ static int	display_rotate_reverse_line(t_count *count)
 		|| put_op(" rr: ", count->rr) == -1
 		|| put_op(" rra: ", count->rra) == -1
 		|| put_op(" rrb: ", count->rrb) == -1
-		|| put_op(" rrr: ", count->rrr) == -1)
+		|| put_op(" rrr: ", count->rrr) == -1
+		|| ps_putstr_fd("\n", 2) == -1)
 		return (-1);
 	return (0);
 }

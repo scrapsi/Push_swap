@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:31:13 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/21 16:08:54 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/28 13:23:37 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,9 +27,9 @@ static int	display_disorder(long disorder)
 
 static char	*complexity(int strategy)
 {
-	if (strategy == 3)
+	if (strategy == SIMPLE)
 		return ("O(n²)");
-	if (strategy == 4)
+	if (strategy == MEDIUM)
 		return ("O(n√n)");
 	return ("O(n log n)");
 }
@@ -38,16 +38,16 @@ static int	display_strategy(int strategy, long disorder)
 {
 	char	*name;
 
-	if (strategy == 3)
+	if (strategy == SIMPLE)
 		name = "Simple";
-	else if (strategy == 4)
+	else if (strategy == MEDIUM)
 		name = "Medium";
-	else if (strategy == 5)
+	else if (strategy == COMPLEX)
 		name = "Complex";
 	else
 	{
 		name = "Adaptive";
-		strategy = adaptative_sort(disorder / 100);
+		strategy = choose_strategy(disorder / 100);
 	}
 	if (ps_putstr_fd("[bench] strategy: ", 2) == -1
 		|| ps_putstr_fd(name, 2) == -1
@@ -75,8 +75,9 @@ static int	display_total(t_count *count)
 
 void	display_bench(t_count *count, char **av, long disorder)
 {
-	display_disorder(disorder);
-	display_strategy(get_strategy(av), disorder);
-	display_total(count);
-	display_all_methods(count);
+	if (display_disorder(disorder) == -1
+		|| display_strategy(get_strategy(av), disorder) == -1
+		|| display_total(count) == -1
+		|| display_all_methods(count) == -1)
+		count->write_error = 1;
 }
