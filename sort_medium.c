@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:48:35 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/28 13:28:31 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:59:57 by abeaudoi         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	print_stack(t_stack *stack_a, t_stack *stack_b)
 	}
 }
 
-static int	get_bucket_pos(t_stack *stack_a, t_stack *stack_b, int bucket_count)
+static int	get_bucket_pos(t_stack *stack_a, t_stack *stack_b, int bucket_size)
 {
 	int	rank;
 	int	i;
@@ -52,30 +52,59 @@ static int	get_bucket_pos(t_stack *stack_a, t_stack *stack_b, int bucket_count)
 			rank++;
 		i++;
 	}
-	return (rank / bucket_count);
+	return (rank / bucket_size);
 }
 
-int	get_bucket_size(int bucket_count, int size)
+static void	build_operations(t_stack *stack_a, t_stack *stack_b, t_count *count, int ra_count)
 {
-	int	bucket_size;
+	int	size_b;
+	int	k;
 
-	bucket_size = size / bucket_count;
-	if (bucket_count * bucket_size < size)
-		bucket_size++;
-	return (bucket_size);
+	k = 0;
+	while (ra_count > 0)
+	{
+		rra(stack_a, count);
+		ra_count--;
+	}
+	size_b = stack_b->size;
+	while (stack_b->size)
+		push_biggest_first(stack_b, stack_a, count);
+	while (k < size_b)
+	{
+		ra(stack_a, count);
+		k++;
+	}
 }
-
-int	get_bucket_count(int size)
+void	sort_medium(t_stack *stack_a, t_stack *stack_b, t_count *count, int size)
 {
 	int	bucket_count;
+	int	bucket_size;
+	int 	ra_count;
+	int 	i;
+	int	j;
 
-	bucket_count = calcul_sqrt(size);
-	if (bucket_count * bucket_count < size)
-		bucket_count++;
-	return (bucket_count);
+	i = 0;
+	bucket_count = get_bucket_count(size);
+	bucket_size = get_bucket_size(bucket_count, size);
+	while (i < bucket_count)
+	{
+		j = 0;
+		ra_count = count->ra;
+		while (j < size - i * bucket_size)
+		{
+			if (get_bucket_pos(stack_a, stack_b, bucket_size) == i)
+				pb(stack_a, stack_b, count);
+			else
+				ra(stack_a, count);
+			j++;
+		}
+		build_operations(stack_a, stack_b, count, count->ra - ra_count);
+		i++;
+	}
+	print_stack(stack_a, stack_b);
 }
 
-void	sort_medium(t_stack *stack_a, t_stack *stack_b, t_count *count)
+/*void	sort_medium(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
 	int	size;
 	int i;
@@ -91,15 +120,18 @@ void	sort_medium(t_stack *stack_a, t_stack *stack_b, t_count *count)
 	printf("bucket_count: %d\n", bucket_count);
 	printf("bucket_size: %d\n", bucket_size);
 	i = 0;
+	k = 0;
 	while (i < bucket_count)
 	{
 		j = 0;
 		ra_count = 0;
-        printf("stack 1\n");
+		printf("\n%d iteration: \n", i + 1);
+        	printf("stack 1\n");
 		print_stack(stack_a, stack_b);
 		while (j < size - i * bucket_size)
 		{
-			if ((get_bucket_pos(stack_a, stack_b, bucket_count) == i))
+			printf("bucket pos: %d\n", get_bucket_pos(stack_a, stack_b, bucket_size));
+			if ((get_bucket_pos(stack_a, stack_b, bucket_size) == i))
 				pb(stack_a, stack_b, count);
 			else
 			{
@@ -108,32 +140,27 @@ void	sort_medium(t_stack *stack_a, t_stack *stack_b, t_count *count)
 			}
 			j++;
 		}
-        k = 0;
-		while (k < ra_count)
+        	j = 0;
+		while (j < ra_count)
 		{
 			rra(stack_a, count);
-			k++;
+			j++;
 		}
-        printf("stack 2\n");
+        	printf("stack 2\n");
 		print_stack(stack_a, stack_b);
 		printf("\n");
-		k = 0;
-		while (k < stack_b->size)
-		{
-			push_smallest_first(stack_b, stack_a, count);
-			k++;
-		}
-        printf("stack 3\n");
+		while (stack_b->size)
+			push_biggest_first(stack_b, stack_a, count);
+        	printf("stack 3\n");
 		print_stack(stack_a, stack_b);
 		printf("\n");
-        k = 0;
-		while (k < bucket_count)
+		while (k < size && k < bucket_size * (i + 1))
 		{
 			ra(stack_a, count);
 			k++;
 		}
 		i++;
 	}
-    printf("final \n");
+    printf("final: \n");
     print_stack(stack_a, stack_b);
-}
+}*/

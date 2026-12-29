@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:17:53 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/28 13:23:42 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/28 16:29:47 by abeaudoi         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ static void	run_sort(t_stack *stack_a, t_stack *stack_b, t_count *count,
 	else if (strategy == SIMPLE)
 		sort_simple(stack_a, stack_b, count);
 	else if (strategy == MEDIUM)
-		sort_medium(stack_a, stack_b, count);
+		sort_medium(stack_a, stack_b, count, stack_a->size);
 	else if (strategy == COMPLEX)
 		sort_complex(stack_a, stack_b, count);
 }

@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:14:09 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/28 13:28:00 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:59:45 by abeaudoi         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,12 +80,16 @@ int			choose_strategy(int disorder);
 int			is_sorted(t_stack *stack);
 int			get_rank(t_stack *stack_a, t_stack *stack_b);
 int			calcul_sqrt(int nb);
+int			get_bucket_size(int bucket_count, int size);
+int			get_bucket_count(int size);
 
 void		sort_small(t_stack *stack_a, t_count *count);
 void		push_smallest_first(t_stack *stack_a, t_stack *stack_b,
 				t_count *count);
+void		push_biggest_first(t_stack *stack_a, t_stack *stack_b,
+				t_count *count);
 void		sort_simple(t_stack *stack_a, t_stack *stack_b, t_count *count);
-void		sort_medium(t_stack *stack_a, t_stack *stack_b, t_count *count);
+void		sort_medium(t_stack *stack_a, t_stack *stack_b, t_count *count, int size);
 void		sort_complex(t_stack *stack_a, t_stack *stack_b, t_count *count);
 
 void		display_bench(t_count *count, char **av, long disorder);

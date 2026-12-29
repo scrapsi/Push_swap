@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 14:20:13 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/28 13:25:53 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:59:51 by abeaudoi         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,3 +60,24 @@ int	calcul_sqrt(int nb)
 		sqrt++;
 	return (sqrt);
 }
+
+int	get_bucket_size(int bucket_count, int size)
+{
+	int	bucket_size;
+
+	bucket_size = size / bucket_count;
+	if (bucket_count * bucket_size < size)
+		bucket_size++;
+	return (bucket_size);
+}
+
+int	get_bucket_count(int size)
+{
+	int	bucket_count;
+
+	bucket_count = calcul_sqrt(size);
+	if (bucket_count * bucket_count < size)
+		bucket_count++;
+	return (bucket_count);
+}
+
